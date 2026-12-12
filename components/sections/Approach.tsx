@@ -1,9 +1,20 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import {
+  AnimatePresence,
+  animate,
+  motion,
+  useInView,
+  useMotionValue,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+} from "motion/react";
+import { usePrefersReducedMotion } from "@/lib/hooks";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/ui/Reveal";
+import { BuildStage } from "./approach/BuildStage";
 
 const steps = [
   {
@@ -32,27 +43,14 @@ const steps = [
   },
 ];
 
-// Orbit geometry (SVG units)
-const CX = 300;
-const CY = 300;
-const RX = 250;
-const RY = 120;
-const angleFor = (p: number) => Math.PI / 2 + p * Math.PI * 1.5; // starts front-centre
-const pointAt = (p: number) => {
-  const a = angleFor(p);
-  const r2 = (n: number) => Math.round(n * 100) / 100; // stable across server/client
-  return { x: r2(CX + RX * Math.cos(a)), y: r2(CY + RY * Math.sin(a)) };
-};
-
 export function Approach() {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const p = useTransform(scrollYProgress, [0.05, 0.95], [0, 1], { clamp: true });
-  const dotX = useTransform(p, (v) => pointAt(v).x);
-  const dotY = useTransform(p, (v) => pointAt(v).y);
 
-  useMotionValueEvent(p, "change", (v) => setActive(Math.min(3, Math.round(v * 3))));
+  // Each step owns a quarter of the scroll
+  useMotionValueEvent(p, "change", (v) => setActive(Math.min(3, Math.floor(v * 4))));
 
   const step = steps[active];
 
@@ -66,9 +64,9 @@ export function Approach() {
             <div className="col-span-5">
               <SectionLabel index="04" label="Our Approach" />
               <h2 id="approach-title" className="mt-10 text-[clamp(2.4rem,4.4vw,4.5rem)] font-normal leading-[0.95] text-ink">
-                A process with
+                A process
                 <br />
-                <span className="text-mute">a fixed point.</span>
+                <span className="text-mute">that builds.</span>
               </h2>
 
               <div className="relative mt-14 h-[15rem]">
@@ -111,60 +109,10 @@ export function Approach() {
             </div>
 
             <div className="col-span-7">
-              <svg viewBox="0 0 600 600" className="mx-auto w-full max-w-[640px] overflow-visible" aria-hidden="true">
-                <defs>
-                  <radialGradient id="ap-core" cx="38%" cy="32%">
-                    <stop offset="0" stopColor="#F2F1F8" />
-                    <stop offset="0.35" stopColor="#A5B4FC" />
-                    <stop offset="0.7" stopColor="#4B3AB8" />
-                    <stop offset="1" stopColor="#171A29" />
-                  </radialGradient>
-                  <filter id="ap-glow"><feGaussianBlur stdDeviation="8" /></filter>
-                </defs>
-                <g transform="rotate(-14 300 300)">
-                  {/* coordinate cross */}
-                  <line x1="0" y1="300" x2="600" y2="300" stroke="#F2F1F8" strokeOpacity="0.06" />
-                  <ellipse cx={CX} cy={CY} rx={RX + 40} ry={RY + 30} fill="none" stroke="#A5B4FC" strokeOpacity="0.07" strokeDasharray="2 6" />
-                  <ellipse cx={CX} cy={CY} rx={RX} ry={RY} fill="none" stroke="#A5B4FC" strokeOpacity="0.22" />
-                  {/* back half of orbit hidden behind core */}
-                  <circle cx={CX} cy={CY - 10} r="92" fill="url(#ap-core)" />
-                  <circle cx={CX} cy={CY - 10} r="92" fill="none" stroke="#F2F1F8" strokeOpacity="0.15" />
-                  <motion.path
-                    d={`M ${CX} ${CY + RY} A ${RX} ${RY} 0 1 1 ${CX + RX} ${CY}`}
-                    fill="none"
-                    stroke="#7657F6"
-                    strokeWidth="2"
-                    style={{ pathLength: p }}
-                  />
-                  {steps.map((s, i) => {
-                    const pt = pointAt(i / 3);
-                    const on = i <= active;
-                    return (
-                      <g key={s.n}>
-                        <circle cx={pt.x} cy={pt.y} r={i === active ? 22 : 14} fill="#7657F6" opacity={i === active ? 0.25 : 0.08}
-                          style={{ transition: "all .6s cubic-bezier(.16,1,.3,1)" }} />
-                        <circle cx={pt.x} cy={pt.y} r="6" fill={on ? "#F2F1F8" : "#171A29"} stroke="#A5B4FC" strokeOpacity={on ? 1 : 0.5}
-                          style={{ transition: "fill .6s" }} />
-                        <text
-                          x={pt.x + (i === 2 ? -20 : 20)}
-                          y={pt.y + (i === 0 ? 34 : -16)}
-                          textAnchor={i === 2 ? "end" : "start"}
-                          transform={`rotate(14 ${pt.x} ${pt.y})`}
-                          className="font-mono"
-                          fontSize="11"
-                          letterSpacing="1.5"
-                          fill={i === active ? "#F2F1F8" : "#5C5F75"}
-                          style={{ transition: "fill .6s" }}
-                        >
-                          {s.n} — {s.title.toUpperCase()}
-                        </text>
-                      </g>
-                    );
-                  })}
-                  <motion.circle cx={dotX} cy={dotY} r="14" fill="#A5B4FC" opacity="0.5" filter="url(#ap-glow)" />
-                  <motion.circle cx={dotX} cy={dotY} r="5" fill="#F2F1F8" />
-                </g>
-              </svg>
+              {/* A product, built in front of you as the steps go by */}
+              <div className="mx-auto w-full max-w-[720px]" aria-hidden="true">
+                <BuildStage progress={p} />
+              </div>
             </div>
           </div>
         </div>
@@ -175,23 +123,69 @@ export function Approach() {
         <SectionLabel index="04" label="Our Approach" />
         <Reveal>
           <h2 className="mt-12 text-[clamp(2.4rem,8vw,4rem)] font-normal leading-[0.95] text-ink">
-            A process with <span className="text-mute">a fixed point.</span>
+            A process <span className="text-mute">that builds.</span>
           </h2>
         </Reveal>
-        <ol className="relative mt-14 space-y-12 border-l border-line-2 pl-8">
-          {steps.map((s, i) => (
-            <Reveal as="li" key={s.n} delay={i * 0.05} className="relative">
-              <span className="absolute -left-[37px] top-2 h-[9px] w-[9px] rounded-full border border-peri bg-void" />
-              <div className="flex items-baseline gap-4">
-                <span className="font-display text-5xl font-light tracking-tighter text-violet-soft">{s.n}</span>
-                <h3 className="font-display text-3xl tracking-tight text-ink">{s.title}</h3>
-              </div>
-              <p className="mt-4 text-ink/90">{s.body}</p>
-              <p className="mt-2 text-[15px] leading-relaxed text-mute">{s.detail}</p>
-            </Reveal>
-          ))}
-        </ol>
+        <MobileSteps />
       </div>
     </section>
+  );
+}
+
+/**
+ * Phones and tablets: one pinned figure that builds as each step scrolls past beneath it.
+ */
+function MobileSteps() {
+  const [active, setActive] = useState(0);
+  const progress = useMotionValue(0);
+  const reduced = usePrefersReducedMotion();
+
+  // Play the build up to the end of the step in view (or back down to it)
+  useEffect(() => {
+    const to = (active + 0.92) / 4;
+    if (reduced) {
+      progress.set(to);
+      return;
+    }
+    const run = animate(progress, to, { duration: 1.6, ease: [0.33, 1, 0.68, 1] });
+    return () => run.stop();
+  }, [active, progress, reduced]);
+
+  return (
+    <div className="relative mt-12">
+      <div className="sticky top-[68px] z-10 -mx-5 bg-void px-5 pb-5 pt-2 shadow-[0_18px_24px_-8px_#090B12] md:-mx-10 md:px-10">
+        <div className="mx-auto max-w-[560px] rounded-2xl border border-line bg-white/[0.015] p-3" aria-hidden="true">
+          <BuildStage progress={progress} />
+        </div>
+      </div>
+      <ol className="relative mt-4 border-l border-line-2 pb-[25vh] pl-8">
+        {steps.map((s, i) => (
+          <MobileStep key={s.n} i={i} active={i === active} onActive={setActive} />
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function MobileStep({ i, active, onActive }: { i: number; active: boolean; onActive: (i: number) => void }) {
+  const ref = useRef<HTMLLIElement>(null);
+  // A step counts as current once it reaches the lower middle of the screen, under the figure
+  const inView = useInView(ref, { margin: "-62% 0px -30% 0px" });
+  useEffect(() => {
+    if (inView) onActive(i);
+  }, [inView, i, onActive]);
+  const s = steps[i];
+  return (
+    <li ref={ref} className={`relative py-10 transition-opacity duration-500 ${active ? "opacity-100" : "opacity-35"}`} aria-current={active ? "step" : undefined}>
+      <span
+        className={`absolute -left-[37px] top-12 h-[9px] w-[9px] rounded-full border border-peri transition-colors duration-500 ${active ? "bg-peri" : "bg-void"}`}
+      />
+      <div className="flex items-baseline gap-4">
+        <span className="font-display text-5xl font-light tracking-tighter text-violet-soft">{s.n}</span>
+        <h3 className="font-display text-3xl tracking-tight text-ink">{s.title}</h3>
+      </div>
+      <p className="mt-4 text-ink/90">{s.body}</p>
+      <p className="mt-2 text-[15px] leading-relaxed text-mute">{s.detail}</p>
+    </li>
   );
 }
