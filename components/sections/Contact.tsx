@@ -9,10 +9,16 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitText } from "@/components/ui/SplitText";
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "error" | "offline";
 type Errors = Partial<Record<"name" | "email" | "details", string>>;
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const nextSteps = [
+  { title: "We read it and reply", body: "Usually within two working days." },
+  { title: "A short call", body: "To understand the problem and who it’s for." },
+  { title: "A written proposal", body: "Scope, timeline and cost, in writing." },
+];
 
 function Field({
   id,
@@ -44,7 +50,7 @@ function Field({
           placeholder={label}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : undefined}
-          className={cls}
+          className={`${cls} lg:min-h-[200px]`}
           data-lenis-prevent
         />
       ) : (
@@ -103,6 +109,7 @@ export function Contact() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, interests }),
       });
+      if (res.status === 503) return setStatus("offline");
       if (!res.ok) throw new Error(String(res.status));
       setStatus("sent");
       form.reset();
@@ -134,8 +141,8 @@ export function Contact() {
           <InViewSplit text="worth building?" delay={0.15} gradient />
         </h2>
 
-        <div className="mt-16 grid gap-14 md:mt-24 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+        <div className="mt-16 grid gap-14 md:mt-24 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-y-10">
+          <div className="lg:col-span-4 lg:row-start-1">
             <Reveal>
               <p className="max-w-sm text-xl leading-relaxed text-ink/90">
                 Let&apos;s turn your next big idea into something real.
@@ -166,7 +173,7 @@ export function Contact() {
             </Reveal>
           </div>
 
-          <Reveal delay={0.1} className="lg:col-span-7 lg:col-start-6">
+          <Reveal delay={0.1} className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
             <div className="relative rounded-[28px] border border-line bg-navy/40 p-6 backdrop-blur-xl md:p-10">
               <AnimatePresence mode="wait" initial={false}>
                 {status === "sent" ? (
@@ -215,7 +222,7 @@ export function Contact() {
                       <legend className="text-xs text-mute">
                         What do you need? <span className="ml-1 text-dim">(optional)</span>
                       </legend>
-                      <div className="mt-4 flex flex-wrap gap-2">
+                      <div className="mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                         {services.map((s) => {
                           const on = interests.includes(s.title);
                           return (
@@ -224,7 +231,7 @@ export function Contact() {
                               type="button"
                               aria-pressed={on}
                               onClick={() => toggle(s.title)}
-                              className={`rounded-full border px-4 py-2 text-sm transition-all duration-300 ${
+                              className={`rounded-xl border px-3 py-2.5 text-left text-[13px] leading-tight sm:rounded-full sm:text-center transition-all duration-300 sm:px-4 sm:text-sm ${
                                 on
                                   ? "border-violet bg-violet text-ink"
                                   : "border-line-2 text-mute hover:border-ink/30 hover:text-ink"
@@ -261,9 +268,11 @@ export function Contact() {
                         </span>
                       </button>
                     </div>
-                    {status === "error" && (
+                    {(status === "error" || status === "offline") && (
                       <p role="alert" className="text-sm text-red-300">
-                        Something went wrong sending your message. Please try again or email us at{" "}
+                        {status === "offline"
+                          ? "Our form can’t send messages right now. Please email us at "
+                          : "Something went wrong sending your message. Please try again or email us at "}
                         <a className="underline" href={`mailto:${site.email}`}>
                           {site.email}
                         </a>
@@ -274,6 +283,21 @@ export function Contact() {
                 )}
               </AnimatePresence>
             </div>
+          </Reveal>
+
+          <Reveal delay={0.15} className="lg:col-span-4 lg:col-start-1 lg:row-start-2 lg:self-end">
+            <span className="label-mono text-dim">What happens next</span>
+            <ol className="mt-5 border-t border-line">
+              {nextSteps.map((step, i) => (
+                <li key={step.title} className="grid grid-cols-[2.25rem_1fr] border-b border-line py-4 lg:py-[1.125rem]">
+                  <span className="label-mono pt-0.5 text-violet-soft">0{i + 1}</span>
+                  <div>
+                    <p className="text-ink">{step.title}</p>
+                    <p className="mt-1 text-[14px] leading-relaxed text-mute">{step.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </Reveal>
         </div>
       </div>

@@ -11,7 +11,7 @@ export const site = {
   // Production origin. Absolute URLs in metadata (og:image, canonical, sitemap)
   // are built from it, so it must match the deployed domain.
   url: "https://cosmidexstudio.com",
-  email: "hello@cosmidex.com", // TODO: replace with real inbox
+  email: "info@cosmidexstudio.com",
   nav: [
     { label: "Home", href: "/#top", id: "top" },
     { label: "Services", href: "/#services", id: "services" },
