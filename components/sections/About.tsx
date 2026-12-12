@@ -1,6 +1,6 @@
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/ui/Reveal";
-import { Gyroscope } from "@/components/visuals/Gyroscope";
+import { Definition } from "./about/Definition";
 
 const pillars = [
   {
@@ -31,15 +31,10 @@ export function About() {
       <div className="container-x">
         <SectionLabel index="05" label="About COSMIDEX" meta="Philosophy · Vision" />
 
-        <div className="mt-14 grid items-center gap-14 md:mt-20 lg:grid-cols-12">
+        <div className="mt-14 grid items-center gap-10 md:mt-20 md:gap-14 lg:grid-cols-12">
+          {/* The name, defined */}
           <Reveal className="order-2 lg:order-1 lg:col-span-5">
-            <div className="relative mx-auto max-w-[460px]">
-              <Gyroscope className="w-full" />
-              <div className="mt-6 flex justify-between text-dim">
-                <span className="label-mono">Fig. 02 — Dimension</span>
-                <span className="label-mono">φ 1.618</span>
-              </div>
-            </div>
+            <Definition />
           </Reveal>
 
           <div className="order-1 lg:order-2 lg:col-span-7">
@@ -57,19 +52,13 @@ export function About() {
                 constraints, and engineering decides the outcome.
               </p>
             </Reveal>
-            <Reveal delay={0.15}>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-mute">
-                The name comes from the cosmos and the index: the infinite set of what is possible,
-                and the discipline to map it, measure it and build it.
-              </p>
-            </Reveal>
           </div>
         </div>
 
-        <div className="mt-20 grid gap-4 md:mt-28 md:grid-cols-3">
+        <div className="mt-16 grid gap-10 md:mt-28 md:grid-cols-3 md:gap-4">
           {pillars.map((p, i) => (
             <Reveal key={p.label} delay={i * 0.08}>
-              <div className="group h-full border-t border-line-2 pt-6 transition-colors duration-500 hover:border-violet">
+              <div className="h-full border-t border-line-2 pt-6">
                 <span className="label-mono text-violet-soft">{p.label}</span>
                 <h3 className="mt-6 text-2xl font-medium tracking-tight text-ink">{p.title}</h3>
                 <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-mute">{p.body}</p>
@@ -80,7 +69,7 @@ export function About() {
       </div>
 
       {/* Stack marquee */}
-      <div className="mt-24 border-y border-line py-6 md:mt-32" aria-label="Technologies we work with">
+      <div className="mt-16 border-y border-line py-5 md:mt-32 md:py-6" aria-label="Technologies we work with">
         <div className="flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
           <ul className="flex shrink-0 animate-marquee items-center gap-12 pr-12">
             {[...stack, ...stack].map((s, i) => (
