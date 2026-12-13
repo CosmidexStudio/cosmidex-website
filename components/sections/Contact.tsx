@@ -9,7 +9,6 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitText } from "@/components/ui/SplitText";
 import { IndexPoint } from "@/components/play/IndexPoints";
-import { Specimen } from "@/components/play/Specimen";
 import { BuildNote } from "@/components/play/BuildNote";
 
 type Status = "idle" | "sending" | "sent" | "error" | "offline";
@@ -148,8 +147,6 @@ export function Contact() {
       <div className="container-x">
         <SectionLabel index="06" label="Contact" meta="Open for new projects" />
 
-        <div className="relative">
-        <Specimen shape="pyramid" fig="S·3" className="absolute bottom-0 right-0 hidden w-[168px] lg:block" />
         <h2
           id="contact-title"
           className="mt-14 text-[clamp(3rem,9vw,9rem)] font-normal leading-[0.9] tracking-[-0.05em] text-ink md:mt-20"
@@ -157,7 +154,6 @@ export function Contact() {
           <InViewSplit text="Have an idea" />
           <InViewSplit text="worth building?" delay={0.15} gradient />
         </h2>
-        </div>
 
         <div className="mt-16 grid gap-14 md:mt-24 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-y-10">
           <div className="lg:col-span-4 lg:row-start-1">

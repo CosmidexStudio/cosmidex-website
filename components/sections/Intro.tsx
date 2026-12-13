@@ -5,7 +5,6 @@ import { motion, useScroll, useTransform, type MotionValue } from "motion/react"
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { HandoffFigure, LastingFigure, SignOffFigure } from "./intro/figures";
 import { IndexPoint } from "@/components/play/IndexPoints";
-import { Specimen } from "@/components/play/Specimen";
 import { BuildNote } from "@/components/play/BuildNote";
 
 const statement =
@@ -57,9 +56,8 @@ export function Intro() {
           About COSMIDEX
         </h2>
 
-        <div className="relative mt-14 grid gap-12 md:mt-20 lg:grid-cols-12">
+        <div className="mt-14 grid gap-12 md:mt-20 lg:grid-cols-12">
           <ScrollStatement className="text-[clamp(1.85rem,4.2vw,4rem)] leading-[1.08] lg:col-span-10" />
-          <Specimen shape="tetra" fig="S·1" className="absolute right-0 top-1/2 hidden w-[168px] -translate-y-1/2 xl:block" />
         </div>
 
         <div ref={stackRef} className="mt-24 md:mt-36">

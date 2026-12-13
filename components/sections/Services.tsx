@@ -10,7 +10,6 @@ import { Reveal } from "@/components/ui/Reveal";
 import { ServiceGlyph } from "@/components/visuals/ServiceGlyph";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 import { IndexPoint } from "@/components/play/IndexPoints";
-import { Specimen } from "@/components/play/Specimen";
 import { BuildNote } from "@/components/play/BuildNote";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -82,8 +81,7 @@ export function Services() {
               <span className="text-mute">One engineering standard.</span>
             </h2>
           </Reveal>
-          <Reveal delay={0.1} className="lg:col-span-4 lg:flex lg:flex-col lg:items-end lg:gap-6">
-            <Specimen shape="cube" fig="S·2" size={132} className="hidden w-[132px] lg:block" />
+          <Reveal delay={0.1} className="lg:col-span-4">
             <p className="max-w-sm text-base leading-relaxed text-mute lg:ml-auto">
               We cover the full arc of a product — from the systems underneath to the interface people touch — so
               nothing gets lost between teams.
