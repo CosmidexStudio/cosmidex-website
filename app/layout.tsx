@@ -58,14 +58,30 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+// WebSite tells Google which name to show for the site in results; the
+// alternate names cover the ways people are likely to type it.
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "COSMIDEX",
-  url: site.url,
-  email: site.email,
-  description: site.description,
-  slogan: site.tagline,
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      name: "COSMIDEX",
+      alternateName: ["Cosmidex", "Cosmidex Studio", "cosmidexstudio"],
+      url: `${site.url}/`,
+      publisher: { "@id": `${site.url}/#organization` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${site.url}/#organization`,
+      name: "COSMIDEX",
+      alternateName: "Cosmidex Studio",
+      url: `${site.url}/`,
+      email: site.email,
+      description: site.description,
+      slogan: site.tagline,
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

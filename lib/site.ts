@@ -9,8 +9,9 @@ export const site = {
   description:
     "COSMIDEX is an independent technology company engineering digital experiences, intelligent software, and products that move businesses forward.",
   // Production origin. Absolute URLs in metadata (og:image, canonical, sitemap)
-  // are built from it, so it must match the deployed domain.
-  url: "https://cosmidexstudio.com",
+  // are built from it, so it must match the deployed domain. The host redirects
+  // the bare domain to www, so www is the address search engines should index.
+  url: "https://www.cosmidexstudio.com",
   email: "info@cosmidexstudio.com",
   nav: [
     { label: "Home", href: "/#top", id: "top" },
