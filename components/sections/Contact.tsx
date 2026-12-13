@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Check, Loader2 } from "lucide-react";
 import { site } from "@/lib/site";
-import { services } from "@/lib/services";
+import { getService, services } from "@/lib/services";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitText } from "@/components/ui/SplitText";
@@ -85,6 +85,17 @@ export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
   const [interests, setInterests] = useState<string[]>([]);
+
+  // Arriving from a service page (/?service=<slug>#contact) pre-selects that service,
+  // then the query is dropped so the address stays clean.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const service = getService(url.searchParams.get("service") ?? "");
+    if (!service) return;
+    setInterests([service.title]);
+    url.searchParams.delete("service");
+    history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+  }, []);
 
   const toggle = (s: string) =>
     setInterests((cur) => (cur.includes(s) ? cur.filter((x) => x !== s) : [...cur, s]));

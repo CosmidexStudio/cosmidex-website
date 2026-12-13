@@ -11,6 +11,9 @@ export function scrollToId(id: string) {
   const target = id === "top" ? 0 : document.getElementById(id);
   if (target === null) return false;
   if (lenisInstance) {
+    // After a route change Lenis still holds the previous page's height, which
+    // would stop the scroll short of sections further down the new page.
+    lenisInstance.resize();
     lenisInstance.scrollTo(target as HTMLElement | number, {
       offset: 0,
       duration: 1.4,

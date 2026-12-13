@@ -8,6 +8,8 @@ export type ServiceGlyph =
 
 export type Service = {
   id: ServiceGlyph;
+  /** Address of the service page: /services/<slug> */
+  slug: string;
   index: string;
   title: string;
   summary: string;
@@ -17,6 +19,7 @@ export type Service = {
 export const services: Service[] = [
   {
     id: "software",
+    slug: "software-engineering",
     index: "01",
     title: "Software Engineering",
     summary:
@@ -25,6 +28,7 @@ export const services: Service[] = [
   },
   {
     id: "web",
+    slug: "web-development",
     index: "02",
     title: "Web Development",
     summary:
@@ -33,6 +37,7 @@ export const services: Service[] = [
   },
   {
     id: "mobile",
+    slug: "mobile-app-development",
     index: "03",
     title: "Mobile Applications",
     summary:
@@ -41,6 +46,7 @@ export const services: Service[] = [
   },
   {
     id: "ai",
+    slug: "ai-automation",
     index: "04",
     title: "AI & Automation",
     summary:
@@ -49,6 +55,7 @@ export const services: Service[] = [
   },
   {
     id: "saas",
+    slug: "saas-development",
     index: "05",
     title: "SaaS & Digital Products",
     summary:
@@ -57,6 +64,7 @@ export const services: Service[] = [
   },
   {
     id: "uiux",
+    slug: "ui-ux-design",
     index: "06",
     title: "UI/UX Engineering",
     summary:
@@ -64,3 +72,5 @@ export const services: Service[] = [
     points: ["Design systems", "Interaction & motion", "Accessibility"],
   },
 ];
+
+export const getService = (slug: string) => services.find((s) => s.slug === slug);

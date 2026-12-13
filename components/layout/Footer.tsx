@@ -61,7 +61,7 @@ export function Footer() {
             <ul className="mt-6 space-y-3">
               {services.map((s) => (
                 <li key={s.id}>
-                  <AnchorLink href="/#services" className="text-[15px] text-mute transition-colors hover:text-ink">
+                  <AnchorLink href={`/services/${s.slug}`} className="text-[15px] text-mute transition-colors hover:text-ink">
                     {s.title}
                   </AnchorLink>
                 </li>

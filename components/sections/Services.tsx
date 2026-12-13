@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion, useInView } from "motion/react";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import { services } from "@/lib/services";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/ui/Reveal";
@@ -16,6 +17,20 @@ function track(e: PointerEvent<HTMLElement>) {
   const r = e.currentTarget.getBoundingClientRect();
   e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
   e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+}
+
+function LearnMore({ slug, title, className = "" }: { slug: string; title: string; className?: string }) {
+  return (
+    <Link
+      href={`/services/${slug}`}
+      className={`group/more inline-flex items-center gap-2 text-sm text-ink ${className}`}
+    >
+      <span className="border-b border-line-2 pb-0.5 transition-colors group-hover/more:border-peri">
+        Learn more<span className="sr-only"> about {title}</span>
+      </span>
+      <ArrowRight className="h-3.5 w-3.5 text-mute transition-transform duration-500 group-hover/more:translate-x-0.5 group-hover/more:text-ink" />
+    </Link>
+  );
 }
 
 /**
@@ -156,6 +171,7 @@ export function Services() {
                                 </li>
                               ))}
                             </ul>
+                            <LearnMore slug={x.slug} title={x.title} className="mt-6" />
                           </div>
                           <div className="relative h-28 max-w-[12rem] sm:h-auto">
                             <ServiceGlyph id={x.id} />
@@ -227,6 +243,7 @@ export function Services() {
                       </li>
                     ))}
                   </ul>
+                  <LearnMore slug={s.slug} title={s.title} className="mt-6" />
                 </motion.div>
               </AnimatePresence>
             </aside>
