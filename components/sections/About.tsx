@@ -9,14 +9,14 @@ const pillars = [
     body: "We favour fewer, better decisions. Every feature, dependency and pixel has to earn its place in the product.",
   },
   {
-    label: "Vision",
-    title: "Software that compounds.",
-    body: "The best products get easier to change over time. We build foundations that make year three faster than month one.",
+    label: "Practice",
+    title: "Honest by default.",
+    body: "We say what’s realistic, show the tradeoffs and never oversell a timeline. Good news early, bad news earlier.",
   },
   {
     label: "Technology",
     title: "Tools follow the problem.",
-    body: "We are framework-fluent, not framework-loyal. AI, cloud and code are chosen for fit, measured, and kept honest.",
+    body: "We are framework-fluent, not framework-loyal. AI, cloud and code are chosen for fit and measured against the goal.",
   },
 ];
 
@@ -29,7 +29,7 @@ export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="relative overflow-clip py-24 md:py-36">
       <div className="container-x">
-        <SectionLabel index="05" label="About COSMIDEX" meta="Philosophy · Vision" />
+        <SectionLabel index="05" label="About COSMIDEX" meta="Philosophy · Principles" />
 
         <div className="mt-14 grid items-center gap-10 md:mt-20 md:gap-14 lg:grid-cols-12">
           {/* The name, defined */}
