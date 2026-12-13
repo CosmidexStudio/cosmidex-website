@@ -8,6 +8,9 @@ import { getService, services } from "@/lib/services";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitText } from "@/components/ui/SplitText";
+import { IndexPoint } from "@/components/play/IndexPoints";
+import { Specimen } from "@/components/play/Specimen";
+import { BuildNote } from "@/components/play/BuildNote";
 
 type Status = "idle" | "sending" | "sent" | "error" | "offline";
 type Errors = Partial<Record<"name" | "email" | "details", string>>;
@@ -132,6 +135,7 @@ export function Contact() {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="grain relative isolate overflow-clip py-24 md:py-36">
+      <IndexPoint id="contact" />
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="absolute -bottom-1/3 left-1/2 h-[900px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(118,87,246,0.28),transparent_62%)]" />
         <div className="coord-grid absolute inset-0 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_80%,black,transparent)]" />
@@ -144,6 +148,8 @@ export function Contact() {
       <div className="container-x">
         <SectionLabel index="06" label="Contact" meta="Open for new projects" />
 
+        <div className="relative">
+        <Specimen shape="pyramid" fig="S·3" className="absolute bottom-0 right-0 hidden w-[168px] lg:block" />
         <h2
           id="contact-title"
           className="mt-14 text-[clamp(3rem,9vw,9rem)] font-normal leading-[0.9] tracking-[-0.05em] text-ink md:mt-20"
@@ -151,6 +157,7 @@ export function Contact() {
           <InViewSplit text="Have an idea" />
           <InViewSplit text="worth building?" delay={0.15} gradient />
         </h2>
+        </div>
 
         <div className="mt-16 grid gap-14 md:mt-24 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-y-10">
           <div className="lg:col-span-4 lg:row-start-1">
@@ -261,8 +268,12 @@ export function Contact() {
                     <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
                     <div className="flex flex-wrap items-center justify-between gap-6 pt-2">
-                      <p className="max-w-xs text-xs leading-relaxed text-dim">
+                      <p className="flex max-w-xs items-center gap-3 text-xs leading-relaxed text-dim">
                         We only use your details to reply to this enquiry.
+                        <BuildNote n="06">
+                          There&apos;s no CAPTCHA. A hidden field that people never see, but spam bots fill in,
+                          catches junk instead.
+                        </BuildNote>
                       </p>
                       <button
                         type="submit"

@@ -4,6 +4,9 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { HandoffFigure, LastingFigure, SignOffFigure } from "./intro/figures";
+import { IndexPoint } from "@/components/play/IndexPoints";
+import { Specimen } from "@/components/play/Specimen";
+import { BuildNote } from "@/components/play/BuildNote";
 
 const statement =
   "COSMIDEX is a technology partner for teams with ambitious ideas. We turn them into reliable digital products — engineered with precision, shipped with intent, and built to scale.";
@@ -47,14 +50,16 @@ export function Intro() {
 
   return (
     <section aria-labelledby="intro-title" className="relative py-28 md:py-44">
+      <IndexPoint id="intro" />
       <div className="container-x">
         <SectionLabel index="01" label="Index" meta="Who we are" />
         <h2 id="intro-title" className="sr-only">
           About COSMIDEX
         </h2>
 
-        <div className="mt-14 grid gap-12 md:mt-20 lg:grid-cols-12">
+        <div className="relative mt-14 grid gap-12 md:mt-20 lg:grid-cols-12">
           <ScrollStatement className="text-[clamp(1.85rem,4.2vw,4rem)] leading-[1.08] lg:col-span-10" />
+          <Specimen shape="tetra" fig="S·1" className="absolute right-0 top-1/2 hidden w-[168px] -translate-y-1/2 xl:block" />
         </div>
 
         <div ref={stackRef} className="mt-24 md:mt-36">
@@ -137,7 +142,15 @@ function PrincipleCard({ index, progress }: { index: number; progress: MotionVal
             </div>
             <figcaption className="flex items-center justify-between border-t border-line px-5 py-3 text-dim">
               <span className="label-mono">{p.fig}</span>
-              <span className="h-1.5 w-1.5 rounded-full" style={{ background: p.accent }} />
+              <span className="flex items-center gap-3">
+                {p.k === "A" && (
+                  <BuildNote n="04">
+                    Every handoff drops a line from the brief. The dashed lines are what got lost along the way; in
+                    the bottom row, one team keeps all four.
+                  </BuildNote>
+                )}
+                <span className="h-1.5 w-1.5 rounded-full" style={{ background: p.accent }} />
+              </span>
             </figcaption>
           </figure>
         </div>

@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "@/lib/projects";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 import { Cover, ServiceTags, ViewLink, WorkHeading, linkLabel } from "./work/parts";
+import { IndexPoint } from "@/components/play/IndexPoints";
 
 // Lines the first card up with the page's container edge
 const EDGE = "pl-5 md:pl-10 xl:pl-[max(3.5rem,calc((100vw-1440px)/2+3.5rem))]";
@@ -87,6 +88,7 @@ export function Work() {
 
   return (
     <section id="work" aria-labelledby="work-title" className="relative pb-24 pt-24 md:pb-36 md:pt-36 lg:pb-0">
+      <IndexPoint id="work" />
       <WorkHeading className="container-x" />
 
       <div

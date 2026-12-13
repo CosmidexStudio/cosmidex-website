@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "motion/react";
 import { usePrefersReducedMotion } from "@/lib/hooks";
+import { BuildNote } from "@/components/play/BuildNote";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -35,7 +36,12 @@ export function Definition() {
       ref={ref}
       className="relative mx-auto max-w-[520px] rounded-[24px] border border-line bg-white/[0.015] p-6 md:rounded-[28px] md:p-10"
     >
-      <span className="label-mono text-dim">Definition</span>
+      <div className="flex items-center justify-between gap-4">
+        <span className="label-mono text-dim">Definition</span>
+        <BuildNote n="05">
+          The spare letters of cosmos and index are struck through, then squeezed out, and what is left is the name.
+        </BuildNote>
+      </div>
 
       {/* How the word is put together */}
       <p className="mt-6 flex h-7 items-center font-mono text-[15px] tracking-wide text-ink md:mt-8 md:text-[17px]" aria-label="cosmos plus index">

@@ -6,6 +6,8 @@ import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { Loader } from "@/components/layout/Loader";
+import { IndexHud } from "@/components/play/IndexPoints";
+import { Companion } from "@/components/play/Companion";
 
 const display = Space_Grotesk({
   subsets: ["latin"],
@@ -113,8 +115,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Loader />
         <SmoothScroll />
         <Nav />
-        <main id="main">{children}</main>
+        {/* Clip sideways so floating pieces in the side margins can never widen the page */}
+        <main id="main" className="overflow-x-clip">
+          {children}
+        </main>
         <Footer />
+        <IndexHud />
+        <Companion />
       </body>
     </html>
   );

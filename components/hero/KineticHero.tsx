@@ -6,6 +6,8 @@ import { SplitText } from "@/components/ui/SplitText";
 import { StarField } from "./StarField";
 import { useTyping } from "./useTyping";
 import { Ctas, EASE, Eyebrow, LEDE, Registration, ScrollCue, fade, fmt, useCoords, useHeroParallax } from "./parts";
+import { IndexPoint } from "@/components/play/IndexPoints";
+import { BuildNote } from "@/components/play/BuildNote";
 
 const WORDS = ["what's next.", "platforms.", "AI systems.", "mobile apps.", "products.", "interfaces."] as const;
 
@@ -55,6 +57,7 @@ export function KineticHero({ play }: { play: boolean }) {
       aria-label="Introduction"
       className="grain relative isolate flex min-h-[100svh] flex-col overflow-clip"
     >
+      <IndexPoint id="top" />
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div
           ref={glowRef}
@@ -79,7 +82,13 @@ export function KineticHero({ play }: { play: boolean }) {
         className="container-x relative z-10 flex flex-1 flex-col justify-end pb-10 pt-32 md:pb-14"
       >
 
-        <Eyebrow play={play} className="mb-8 md:mb-10" />
+        <div className="mb-8 flex items-center gap-3 md:mb-10">
+          <Eyebrow play={play} />
+          <BuildNote n="01">
+            Each letter is typed at a slightly random speed, between 55 and 120 milliseconds, so it reads like
+            someone typing. The caret stays solid while it types and blinks while it waits.
+          </BuildNote>
+        </div>
 
         <h1 className="font-display text-[clamp(3.4rem,12.5vw,12.5rem)] font-normal leading-[0.88] tracking-[-0.055em] text-ink">
           <span className="sr-only">We build what&apos;s next.</span>
@@ -106,8 +115,14 @@ export function KineticHero({ play }: { play: boolean }) {
           className="mt-12 grid grid-cols-2 gap-y-4 border-t border-line pt-5 text-dim md:mt-16 md:grid-cols-4"
         >
           <span className="label-mono">N° 001 — Origin</span>
-          <span ref={coords.ref} className="label-mono hidden tabular-nums md:block" aria-hidden="true">
-            x {fmt(0)} · y {fmt(0)}
+          <span className="hidden items-center gap-3 md:flex">
+            <span ref={coords.ref} className="label-mono tabular-nums" aria-hidden="true">
+              x {fmt(0)} · y {fmt(0)}
+            </span>
+            <BuildNote n="02">
+              This readout is your pointer&apos;s position, with the centre of the screen as zero. The violet glow
+              behind the headline eases after it.
+            </BuildNote>
           </span>
           <span className="label-mono hidden md:block">Software · AI · Products</span>
           <ScrollCue className="justify-end" />

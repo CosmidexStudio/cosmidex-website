@@ -7,6 +7,7 @@ import { projects, type Project } from "@/lib/projects";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProjectVisual } from "@/components/visuals/ProjectVisual";
+import { GravityTrigger } from "@/components/play/Gravity";
 
 /** Section label, headline and lede. */
 export function WorkHeading({ className = "" }: { className?: string }) {
@@ -15,9 +16,13 @@ export function WorkHeading({ className = "" }: { className?: string }) {
       <SectionLabel index="03" label="Selected Work" meta={`${projects.length} concept studies`} />
       <div className="mt-14 grid gap-8 md:mt-20 lg:grid-cols-12 lg:items-end">
         <Reveal className="lg:col-span-8">
-          <h2 id="work-title" className="text-[clamp(2.4rem,6vw,5.5rem)] font-normal leading-[0.95] text-ink">
+          <h2 id="work-title" className="inline text-[clamp(2.4rem,6vw,5.5rem)] font-normal leading-[0.95] text-ink">
             Products with gravity.
           </h2>
+          {/* Zero-width anchor at the end of the heading, so the ring never wraps the line */}
+          <span className="relative inline-block h-0 w-0 align-baseline">
+            <GravityTrigger className="absolute bottom-0 left-3 md:left-5" />
+          </span>
         </Reveal>
         <Reveal delay={0.1} className="lg:col-span-4">
           <p className="max-w-sm text-base leading-relaxed text-mute lg:ml-auto">

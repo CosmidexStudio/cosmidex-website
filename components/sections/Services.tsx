@@ -9,6 +9,9 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/ui/Reveal";
 import { ServiceGlyph } from "@/components/visuals/ServiceGlyph";
 import { usePrefersReducedMotion } from "@/lib/hooks";
+import { IndexPoint } from "@/components/play/IndexPoints";
+import { Specimen } from "@/components/play/Specimen";
+import { BuildNote } from "@/components/play/BuildNote";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const CYCLE = 5; // seconds each discipline stays up while the preview plays on its own
@@ -67,6 +70,7 @@ export function Services() {
 
   return (
     <section id="services" aria-labelledby="services-title" className="relative py-24 md:py-36">
+      <IndexPoint id="services" />
       <div className="container-x">
         <SectionLabel index="02" label="Services" meta="Six disciplines" />
 
@@ -78,7 +82,8 @@ export function Services() {
               <span className="text-mute">One engineering standard.</span>
             </h2>
           </Reveal>
-          <Reveal delay={0.1} className="lg:col-span-4">
+          <Reveal delay={0.1} className="lg:col-span-4 lg:flex lg:flex-col lg:items-end lg:gap-6">
+            <Specimen shape="cube" fig="S·2" size={132} className="hidden w-[132px] lg:block" />
             <p className="max-w-sm text-base leading-relaxed text-mute lg:ml-auto">
               We cover the full arc of a product — from the systems underneath to the interface people touch — so
               nothing gets lost between teams.
@@ -194,7 +199,13 @@ export function Services() {
             >
               <div aria-hidden="true" className="coord-grid pointer-events-none absolute inset-0 opacity-60 [background-size:44px_44px]" />
               <div className="relative border-b border-line px-7 py-4 text-dim">
-                <span className="label-mono">Fig. 02.{s.index}</span>
+                <span className="flex items-center justify-between gap-4">
+                  <span className="label-mono">Fig. 02.{s.index}</span>
+                  <BuildNote n="03">
+                    Each discipline stays up for five seconds. Hover a row and you take over; move away and the timer
+                    picks up from there. It only runs while the list is on screen.
+                  </BuildNote>
+                </span>
                 {/* Time left before the next discipline */}
                 {playing && (
                   <motion.span

@@ -15,6 +15,7 @@ import { usePrefersReducedMotion } from "@/lib/hooks";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/ui/Reveal";
 import { BuildStage } from "./approach/BuildStage";
+import { IndexPoint } from "@/components/play/IndexPoints";
 
 const steps = [
   {
@@ -56,6 +57,7 @@ export function Approach() {
 
   return (
     <section aria-labelledby="approach-title" className="relative">
+      <IndexPoint id="approach" />
       {/* ── Desktop: pinned orbital timeline ── */}
       <div ref={ref} className="relative hidden h-[360vh] lg:block">
         <div className="sticky top-0 flex h-screen items-center overflow-hidden">

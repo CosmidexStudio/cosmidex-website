@@ -1,6 +1,7 @@
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/ui/Reveal";
 import { Definition } from "./about/Definition";
+import { IndexPoint } from "@/components/play/IndexPoints";
 
 const pillars = [
   {
@@ -28,6 +29,7 @@ const stack = [
 export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="relative overflow-clip py-24 md:py-36">
+      <IndexPoint id="about" />
       <div className="container-x">
         <SectionLabel index="05" label="About COSMIDEX" meta="Philosophy · Principles" />
 

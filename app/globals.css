@@ -178,3 +178,24 @@ html.lenis, html.lenis body { height: auto; }
     scroll-behavior: auto !important;
   }
 }
+
+/* ───────────────────────── Play (easter eggs) ───────────────────────── */
+
+/* Side margin of .container-x, so floating pieces can sit in it. */
+:root { --gutter: 1.25rem; }
+@media (min-width: 768px) { :root { --gutter: 2.5rem; } }
+@media (min-width: 1280px) { :root { --gutter: 3.5rem; } }
+
+@keyframes play-drift {
+  0%, 100% { transform: translate(-50%, -50%) translate(0, 0); }
+  33% { transform: translate(-50%, -50%) translate(2px, -7px); }
+  66% { transform: translate(-50%, -50%) translate(-2px, 5px); }
+}
+@keyframes play-ping {
+  0% { transform: scale(1); opacity: 0.6; }
+  70%, 100% { transform: scale(3.4); opacity: 0; }
+}
+@keyframes play-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
