@@ -18,144 +18,234 @@ const WIDE = "absolute inset-0 hidden h-full w-full md:block";
 
 type FigureProps = { accent: string };
 
-/* ───────── A: one loop through every discipline ───────── */
+/* ───────── A: handoffs lose context, one team keeps it ───────── */
 
-type LoopLayout = {
+type HandoffLayout = {
   w: number;
   h: number;
-  cx: number;
-  cy: number;
-  rx: number;
-  ry: number;
+  x0: number;
+  col: number;
+  gap: number;
   font: number;
   track: number;
-  nodes: { label: string; a: number; dx: number; dy: number; anchor: "start" | "middle" | "end" }[];
+  stageFont: number;
+  stageTrack: number;
+  labels: string[];
+  /** Row 1: label baseline, stage boxes, brief cards */
+  r1: number;
+  boxY: number;
+  boxH: number;
+  card1: number;
+  /** Row 2: label baseline, stage labels, the shared line, brief cards */
+  r2: number;
+  stageY: number;
+  lineY: number;
+  card2: number;
+  cardW: number;
+  cardH: number;
 };
 
-const LOOP_WIDE: LoopLayout = {
+const HANDOFF_WIDE: HandoffLayout = {
   w: 480,
   h: 300,
-  cx: 240,
-  cy: 150,
-  rx: 150,
-  ry: 78,
+  x0: 18,
+  col: 99,
+  gap: 16,
   font: 10,
   track: 1.4,
-  nodes: [
-    { label: "Strategy", a: -90, dx: 0, dy: -16, anchor: "middle" },
-    { label: "Design", a: 0, dx: 14, dy: 4, anchor: "start" },
-    { label: "Engineering", a: 90, dx: 0, dy: 26, anchor: "middle" },
-    { label: "Infrastructure", a: 180, dx: -14, dy: 4, anchor: "end" },
-  ],
+  stageFont: 9,
+  stageTrack: 1,
+  labels: ["Strategy", "Design", "Engineering", "Infrastructure"],
+  r1: 34,
+  boxY: 46,
+  boxH: 32,
+  card1: 88,
+  r2: 168,
+  stageY: 196,
+  lineY: 208,
+  card2: 222,
+  cardW: 56,
+  cardH: 40,
 };
 
-// Phones: nodes on the diagonals so every label sits above or below its node
-const LOOP_PHONE: LoopLayout = {
+// Phones: shorter stage names so they stay legible at a larger size
+const HANDOFF_PHONE: HandoffLayout = {
   w: 320,
-  h: 205,
-  cx: 160,
-  cy: 110,
-  rx: 100,
-  ry: 56,
-  font: 12,
+  h: 226,
+  x0: 12,
+  col: 68,
+  gap: 9,
+  font: 11,
   track: 1,
-  nodes: [
-    { label: "Strategy", a: -135, dx: 0, dy: -16, anchor: "middle" },
-    { label: "Design", a: -45, dx: 0, dy: -16, anchor: "middle" },
-    { label: "Engineering", a: 45, dx: 0, dy: 30, anchor: "middle" },
-    { label: "Infrastructure", a: 135, dx: 0, dy: 30, anchor: "middle" },
-  ],
+  stageFont: 10,
+  stageTrack: 0.6,
+  labels: ["Strategy", "Design", "Build", "Infra"],
+  r1: 20,
+  boxY: 30,
+  boxH: 28,
+  card1: 66,
+  r2: 128,
+  stageY: 152,
+  lineY: 162,
+  card2: 174,
+  cardW: 46,
+  cardH: 34,
 };
 
-/** Every discipline on one orbit, with a single point passing through all of them. No handoffs. */
-export function LoopFigure({ accent }: FigureProps) {
+/** The same brief passed between separate teams loses a line at every handoff; one team keeps all of it. */
+export function HandoffFigure({ accent }: FigureProps) {
   return (
     <>
-      <Loop accent={accent} g={LOOP_PHONE} className={PHONE} />
-      <Loop accent={accent} g={LOOP_WIDE} className={WIDE} />
+      <Handoff accent={accent} g={HANDOFF_PHONE} className={PHONE} />
+      <Handoff accent={accent} g={HANDOFF_WIDE} className={WIDE} />
     </>
   );
 }
 
-function Loop({ accent, g, className }: FigureProps & { g: LoopLayout; className: string }) {
+const MUTE = "#8B8DA3";
+const DIM = "#5C5F75";
+const INK = "#F2F1F8";
+// Row 1 plays first, then row 2
+const STEP = 0.4;
+const ROW2 = 0.3 + STEP * 4 + 0.3;
+
+function Handoff({ accent, g, className }: FigureProps & { g: HandoffLayout; className: string }) {
+  const text = { fontFamily: MONO, fontSize: g.font, letterSpacing: g.track };
+  const stage = { fontFamily: MONO, fontSize: g.stageFont, letterSpacing: g.stageTrack };
+  const left = (i: number) => g.x0 + i * (g.col + g.gap);
+  const mid = (i: number) => left(i) + g.col / 2;
+  const end = g.w - g.x0;
+  // Reduced motion: everything is simply there
   const reduce = usePrefersReducedMotion();
-  const pos = (deg: number) => {
-    const r = (deg * Math.PI) / 180;
-    return { x: g.cx + g.rx * Math.cos(r), y: g.cy + g.ry * Math.sin(r) };
-  };
-  const loop = `M${g.cx + g.rx} ${g.cy} A${g.rx} ${g.ry} 0 1 1 ${g.cx - g.rx} ${g.cy} A${g.rx} ${g.ry} 0 1 1 ${g.cx + g.rx} ${g.cy}`;
+  const fade = (delay: number) => (reduce ? {} : {
+    initial: { opacity: 0, y: 4 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: VIEW,
+    transition: { duration: 0.5, ease: EASE, delay },
+  } as const);
+
   return (
     <svg viewBox={`0 0 ${g.w} ${g.h}`} className={className} aria-hidden="true">
-      <motion.ellipse
-        cx={g.cx}
-        cy={g.cy}
-        rx={g.rx}
-        ry={g.ry}
-        fill="none"
+      {/* Row 1: separate teams, a handoff between each */}
+      <text x={g.x0} y={g.r1} fill={DIM} {...text}>
+        TYPICAL
+      </text>
+      <motion.text x={end} y={g.r1} textAnchor="end" fill={MUTE} {...text} {...fade(0.3 + STEP * 4)}>
+        CONTEXT LOST
+      </motion.text>
+      {g.labels.map((label, i) => (
+        <g key={label}>
+          <rect
+            x={left(i)}
+            y={g.boxY}
+            width={g.col}
+            height={g.boxH}
+            rx="6"
+            fill="none"
+            stroke={INK}
+            strokeOpacity="0.16"
+          />
+          <text x={mid(i)} y={g.boxY + g.boxH / 2 + g.stageFont * 0.36} textAnchor="middle" fill={MUTE} {...stage}>
+            {label.toUpperCase()}
+          </text>
+          {i < 3 && (
+            <path
+              d={`M${left(i) + g.col + 3} ${g.boxY + g.boxH / 2} h${g.gap - 9} m-3 -3 l3 3 l-3 3`}
+              fill="none"
+              stroke={INK}
+              strokeOpacity="0.3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          )}
+          <motion.g {...fade(0.3 + STEP * i)}>
+            <Brief x={mid(i) - g.cardW / 2} y={g.card1} w={g.cardW} h={g.cardH} kept={4 - i} tone={MUTE} />
+            {i === 3 && (
+              <text x={mid(i) + g.cardW / 2 + 5} y={g.card1 + g.cardH / 2 + g.font * 0.5} fill={MUTE} {...text} fontSize={g.font * 1.4}>
+                ?
+              </text>
+            )}
+          </motion.g>
+        </g>
+      ))}
+
+      {/* Row 2: one team on one line, the brief arrives whole */}
+      <text x={g.x0} y={g.r2} fill={INK} {...text}>
+        ONE TEAM
+      </text>
+      <motion.text x={end} y={g.r2} textAnchor="end" fill={INK} {...text} {...fade(ROW2 + 1.4)}>
+        CONTEXT KEPT
+      </motion.text>
+      <line x1={mid(0)} x2={mid(3)} y1={g.lineY} y2={g.lineY} stroke={INK} strokeOpacity="0.08" />
+      <motion.line
+        x1={mid(0)}
+        x2={mid(3)}
+        y1={g.lineY}
+        y2={g.lineY}
         stroke={accent}
-        strokeOpacity="0.55"
-        strokeWidth="1.4"
-        initial={{ pathLength: 0 }}
+        strokeWidth="2"
+        strokeLinecap="round"
+        initial={reduce ? false : { pathLength: 0 }}
         whileInView={{ pathLength: 1 }}
         viewport={VIEW}
-        transition={{ duration: 1.6, ease: EASE }}
+        transition={{ duration: STEP * 3.5, ease: "linear", delay: ROW2 }}
       />
-      <ellipse
-        cx={g.cx}
-        cy={g.cy}
-        rx={g.rx * 0.66}
-        ry={g.ry * 0.62}
-        fill="none"
-        stroke="#F2F1F8"
-        strokeOpacity="0.08"
-        strokeDasharray="2 5"
-      />
-      <circle cx={g.cx} cy={g.cy} r={g.ry * 0.4} fill={accent} fillOpacity="0.12" />
-      {["ONE", "TEAM"].map((t, i) => (
-        <text
-          key={t}
-          x={g.cx}
-          y={g.cy - 4 + i * (g.font + 4)}
-          textAnchor="middle"
-          fill="#F2F1F8"
-          fontFamily={MONO}
-          fontSize={g.font}
-          letterSpacing={g.track}
-        >
-          {t}
-        </text>
+      {g.labels.map((label, i) => (
+        <motion.g key={label} {...fade(ROW2 + STEP * i)}>
+          <text x={mid(i)} y={g.stageY} textAnchor="middle" fill={INK} {...stage}>
+            {label.toUpperCase()}
+          </text>
+          <circle cx={mid(i)} cy={g.lineY} r="4" fill="#090B12" stroke={accent} strokeWidth="1.6" />
+          <circle cx={mid(i)} cy={g.lineY} r="1.6" fill={accent} />
+          <Brief x={mid(i) - g.cardW / 2} y={g.card2} w={g.cardW} h={g.cardH} kept={4} tone={INK} edge={accent} />
+        </motion.g>
       ))}
-      {g.nodes.map((nd, i) => {
-        const q = pos(nd.a);
-        return (
-          <motion.g
-            key={nd.label}
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={VIEW}
-            transition={{ duration: 0.6, delay: 0.4 + i * 0.25 }}
-          >
-            <circle cx={q.x} cy={q.y} r="6" fill="#090B12" stroke={accent} strokeWidth="1.4" />
-            <text
-              x={q.x + nd.dx}
-              y={q.y + nd.dy}
-              textAnchor={nd.anchor}
-              fill="#8B8DA3"
-              fontFamily={MONO}
-              fontSize={g.font}
-              letterSpacing={g.track}
-            >
-              {nd.label.toUpperCase()}
-            </text>
-          </motion.g>
-        );
-      })}
-      {!reduce && (
-        <circle r="5" fill={accent}>
-          <animateMotion dur="7s" repeatCount="indefinite" path={loop} />
-        </circle>
-      )}
     </svg>
+  );
+}
+
+const BARS = [0.82, 0.6, 0.74, 0.46];
+
+/** A small brief: four lines of text, the ones lost along the way left as ghosts. */
+function Brief({
+  x,
+  y,
+  w,
+  h,
+  kept,
+  tone,
+  edge = tone,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  kept: number;
+  tone: string;
+  edge?: string;
+}) {
+  const pad = w * 0.16;
+  const step = (h - pad * 2) / 3;
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx="4" fill="#090B12" stroke={edge} strokeOpacity={kept === 4 ? 0.95 : 0.45} />
+      {BARS.map((b, j) =>
+        j < kept ? (
+          <rect key={j} x={x + pad} y={y + pad + j * step - 1.5} width={(w - pad * 2) * b} height="3" rx="1.5" fill={tone} />
+        ) : (
+          <line
+            key={j}
+            x1={x + pad}
+            x2={x + pad + (w - pad * 2) * b}
+            y1={y + pad + j * step}
+            y2={y + pad + j * step}
+            stroke="#F2F1F8"
+            strokeOpacity="0.14"
+            strokeDasharray="2 3"
+          />
+        ),
+      )}
+    </g>
   );
 }
 

@@ -3,8 +3,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { usePrefersReducedMotion } from "@/lib/hooks";
-import { LastingFigure, LoopFigure, SignOffFigure } from "./intro/figures";
+import { HandoffFigure, LastingFigure, SignOffFigure } from "./intro/figures";
 
 const statement =
   "COSMIDEX is a technology partner for teams with ambitious ideas. We turn them into reliable digital products — engineered with precision, shipped with intent, and built to scale.";
@@ -18,8 +17,8 @@ const principles = [
     body: "Strategy, design, engineering and infrastructure under one roof — no handoffs, no lost context.",
     accent: "#7657F6",
     glow: "rgba(118,87,246,0.32)",
-    fig: "Fig. 03.A — One loop",
-    Figure: LoopFigure,
+    fig: "Fig. 03.A — No handoffs",
+    Figure: HandoffFigure,
   },
   {
     k: "B",
@@ -55,10 +54,7 @@ export function Intro() {
         </h2>
 
         <div className="mt-14 grid gap-12 md:mt-20 lg:grid-cols-12">
-          <div className="lg:col-span-3">
-            <OrbitGlyph />
-          </div>
-          <ScrollStatement className="text-[clamp(1.85rem,4.2vw,4rem)] leading-[1.08] lg:col-span-9" />
+          <ScrollStatement className="text-[clamp(1.85rem,4.2vw,4rem)] leading-[1.08] lg:col-span-10" />
         </div>
 
         <div ref={stackRef} className="mt-24 md:mt-36">
@@ -110,9 +106,6 @@ function PrincipleCard({ index, progress }: { index: number; progress: MotionVal
             <div className="flex items-center gap-3">
               <span className="h-1.5 w-1.5 rounded-full" style={{ background: p.accent }} />
               <span className="label-mono text-dim">Principle {p.k}</span>
-              <span className="label-mono ml-auto text-dim max-md:hidden">
-                {number} / 0{n}
-              </span>
               {/* Phones: the number shares the top row instead of taking its own block */}
               <span
                 aria-hidden="true"
@@ -183,41 +176,5 @@ function ScrollStatement({ className = "" }: { className?: string }) {
         />
       ))}
     </p>
-  );
-}
-
-/** Small animated coordinate glyph: a point travelling an inclined orbit. */
-function OrbitGlyph() {
-  const reduce = usePrefersReducedMotion();
-  return (
-    <div className="relative aspect-square w-40 text-peri md:w-48" aria-hidden="true">
-      <svg viewBox="0 0 200 200" className="h-full w-full">
-        <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" strokeOpacity="0.12" />
-        <circle cx="100" cy="100" r="64" fill="none" stroke="currentColor" strokeOpacity="0.12" strokeDasharray="2 4" />
-        <line x1="0" y1="100" x2="200" y2="100" stroke="currentColor" strokeOpacity="0.12" />
-        <line x1="100" y1="0" x2="100" y2="200" stroke="currentColor" strokeOpacity="0.12" />
-        <g transform="rotate(-28 100 100)">
-          <ellipse cx="100" cy="100" rx="90" ry="34" fill="none" stroke="currentColor" strokeOpacity="0.45" />
-          <circle cx="100" cy="100" r="22" fill="url(#ig)" />
-          <circle r="4.5" fill="#7657F6" cx={reduce ? 190 : 0} cy={reduce ? 100 : 0}>
-            {!reduce && (
-              <animateMotion
-                dur="9s"
-                repeatCount="indefinite"
-                path="M190,100 a90,34 0 1,1 -180,0 a90,34 0 1,1 180,0"
-              />
-            )}
-          </circle>
-        </g>
-        <defs>
-          <radialGradient id="ig" cx="35%" cy="30%">
-            <stop offset="0" stopColor="#F2F1F8" />
-            <stop offset="0.45" stopColor="#7657F6" />
-            <stop offset="1" stopColor="#171A29" />
-          </radialGradient>
-        </defs>
-      </svg>
-      <span className="label-mono absolute -bottom-7 left-0 text-dim">Fig. 01 — Orbit</span>
-    </div>
   );
 }
