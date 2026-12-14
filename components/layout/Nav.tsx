@@ -154,10 +154,14 @@ export function Nav() {
               />
             )}
 
+            {/* In the bar, the mark steps in so it clears the bar's rounded end
+                (18px from the edge, against 16px above and below). */}
             <Link
               href="/#top"
               onClick={(e) => handleNav(e, "top")}
-              className="relative z-10 flex justify-self-start text-ink"
+              className={`relative z-10 flex justify-self-start text-ink transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+                expanded ? "translate-x-1.5" : ""
+              }`}
               aria-label="COSMIDEX — home"
             >
               <Wordmark />

@@ -230,14 +230,8 @@ function CompleteCard({ onClose }: { onClose: () => void }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  // Seven points spread on a line, then settle on the logo's tilted orbit.
-  const orbit = INDEX_ENTRIES.map((_, i) => {
-    const a = (i / TOTAL) * Math.PI * 2;
-    const x = Math.cos(a) * 92;
-    const y = Math.sin(a) * 28;
-    const t = (-24 * Math.PI) / 180;
-    return { x: x * Math.cos(t) - y * Math.sin(t), y: x * Math.sin(t) + y * Math.cos(t) };
-  });
+  // Seven points line up, then pull into the centre and become the mark.
+  const line = INDEX_ENTRIES.map((_, i) => (i - (TOTAL - 1) / 2) * 26);
 
   return (
     <motion.div
@@ -270,20 +264,27 @@ function CompleteCard({ onClose }: { onClose: () => void }) {
 
         <div className="relative mx-auto h-40 w-full" aria-hidden="true">
           <div className="absolute inset-x-12 inset-y-6 rounded-full bg-violet/20 blur-3xl" />
-          {orbit.map((p, i) => (
+          {line.map((x, i) => (
             <motion.span
               key={i}
               className="absolute left-1/2 top-1/2 -ml-1 -mt-1 h-2 w-2 rounded-full bg-violet shadow-[0_0_12px_rgba(118,87,246,0.95)]"
-              initial={{ x: (i - 3) * 26, y: 0, opacity: 0 }}
-              animate={{ x: [(i - 3) * 26, (i - 3) * 26, p.x], y: [0, 0, p.y], opacity: [0, 1, 1] }}
-              transition={{ duration: 1.6, times: [0, 0.35, 1], ease: EASE, delay: i * 0.05 }}
+              initial={{ x, opacity: 0, scale: 1 }}
+              animate={{ x: [x, x, 0, 0], opacity: [0, 1, 1, 0], scale: [1, 1, 0.6, 0] }}
+              transition={{ duration: 1.5, times: [0, 0.4, 0.85, 1], ease: EASE, delay: i * 0.04 }}
             />
           ))}
+          {/* a soft ring where the points meet, as the mark appears */}
+          <motion.span
+            className="absolute left-1/2 top-1/2 -ml-10 -mt-10 h-20 w-20 rounded-full border border-violet-soft/60"
+            initial={{ opacity: 0, scale: 0.3 }}
+            animate={{ opacity: [0, 0.8, 0], scale: [0.3, 1, 1.7] }}
+            transition={{ duration: 0.9, ease: EASE, delay: 1.3 }}
+          />
           <motion.div
             className="absolute left-1/2 top-1/2 -ml-10 -mt-10 text-ink"
             initial={{ opacity: 0, scale: 0.4 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: EASE, delay: 1.3 }}
+            transition={{ duration: 0.8, ease: EASE, delay: 1.25 }}
           >
             <Mark className="h-20 w-20" />
           </motion.div>
