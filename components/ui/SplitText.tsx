@@ -33,8 +33,11 @@ export function SplitText({
           aria-hidden="true"
           className="-mb-[0.18em] inline-block overflow-hidden pb-[0.18em] align-top"
         >
+          {/* The padding stretches the word's box under its descenders, so a
+              background-clip gradient (text-gradient) reaches the tail of a g or y;
+              the negative margin keeps the line where it was. */}
           <motion.span
-            className={`inline-block will-change-transform ${wordClassName}`}
+            className={`-mb-[0.18em] inline-block pb-[0.18em] will-change-transform ${wordClassName}`}
             initial={{ y: "110%", rotate: 4 }}
             animate={play ? { y: "0%", rotate: 0 } : { y: "110%", rotate: 4 }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: delay + i * stagger }}
