@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Check, Loader2 } from "lucide-react";
@@ -265,7 +266,16 @@ export function Contact() {
 
                     <div className="flex flex-wrap items-center justify-between gap-6 pt-2">
                       <p className="flex max-w-xs items-center gap-3 text-xs leading-relaxed text-dim">
-                        We only use your details to reply to this enquiry.
+                        <span>
+                          We only use your details to handle your enquiry. See our{" "}
+                          <Link
+                            href="/privacy"
+                            className="text-mute underline decoration-line-2 underline-offset-4 transition-colors hover:text-ink"
+                          >
+                            privacy page
+                          </Link>
+                          .
+                        </span>
                         <BuildNote n="06">
                           There&apos;s no CAPTCHA. A hidden field that people never see, but spam bots fill in,
                           catches junk instead.

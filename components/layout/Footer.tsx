@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { site } from "@/lib/site";
@@ -91,7 +92,10 @@ export function Footer() {
         </div>
 
         <div className="mt-20 flex flex-col gap-4 border-t border-line py-6 text-dim sm:flex-row sm:items-center sm:justify-between">
-          <span className="label-mono">© {year} COSMIDEX. All rights reserved.</span>
+          <span className="label-mono leading-relaxed">© {year} COSMIDEX. All rights reserved.</span>
+          <Link href="/privacy" className="label-mono self-start text-mute transition-colors hover:text-ink sm:self-auto">
+            Privacy
+          </Link>
           <span className="label-mono hidden md:inline">
             <UtcClock />
           </span>
