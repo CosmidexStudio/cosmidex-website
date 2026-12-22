@@ -12,7 +12,7 @@ import { SplitText } from "@/components/ui/SplitText";
 import { IndexPoint } from "@/components/play/IndexPoints";
 import { BuildNote } from "@/components/play/BuildNote";
 
-type Status = "idle" | "sending" | "sent" | "error" | "offline";
+type Status = "idle" | "sending" | "sent" | "error" | "offline" | "limited";
 type Errors = Partial<Record<"name" | "email" | "details", string>>;
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -124,6 +124,7 @@ export function Contact() {
         body: JSON.stringify({ ...data, interests }),
       });
       if (res.status === 503) return setStatus("offline");
+      if (res.status === 429) return setStatus("limited");
       if (!res.ok) throw new Error(String(res.status));
       setStatus("sent");
       form.reset();
@@ -296,11 +297,13 @@ export function Contact() {
                         </span>
                       </button>
                     </div>
-                    {(status === "error" || status === "offline") && (
+                    {(status === "error" || status === "offline" || status === "limited") && (
                       <p role="alert" className="text-sm text-red-300">
                         {status === "offline"
                           ? "Our form can’t send messages right now. Please email us at "
-                          : "Something went wrong sending your message. Please try again or email us at "}
+                          : status === "limited"
+                            ? "The form has had a lot of messages in a short time. Please try again later or email us at "
+                            : "Something went wrong sending your message. Please try again or email us at "}
                         <a className="underline" href={`mailto:${site.email}`}>
                           {site.email}
                         </a>

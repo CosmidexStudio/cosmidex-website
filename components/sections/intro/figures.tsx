@@ -103,7 +103,7 @@ export function HandoffFigure({ accent }: FigureProps) {
 }
 
 const MUTE = "#8B8DA3";
-const DIM = "#5C5F75";
+const DIM = "var(--color-dim)";
 const INK = "#F2F1F8";
 // Row 1 plays first, then row 2
 const STEP = 0.4;
@@ -369,7 +369,7 @@ function Curve({ accent, g, className }: FigureProps & { g: CurveLayout; classNa
           <g key={y}>
             <line x1={x} y1={g.y0} x2={x} y2={g.y0 + 6} stroke="#F2F1F8" strokeOpacity="0.3" />
             <line x1={x} y1={g.top} x2={x} y2={g.y0} stroke="#F2F1F8" strokeOpacity="0.05" />
-            <text x={x} y={g.y0 + 22} textAnchor={i === 2 ? "end" : "middle"} fill="#5C5F75" {...text}>
+            <text x={x} y={g.y0 + 22} textAnchor={i === 2 ? "end" : "middle"} fill={DIM} {...text}>
               {y.toUpperCase()}
             </text>
           </g>
@@ -380,7 +380,7 @@ function Curve({ accent, g, className }: FigureProps & { g: CurveLayout; classNa
         y={midY}
         transform={`rotate(-90 ${g.x0 - 26} ${midY})`}
         textAnchor="middle"
-        fill="#5C5F75"
+        fill={DIM}
         {...text}
       >
         COST OF CHANGE

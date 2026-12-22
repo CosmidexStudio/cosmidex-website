@@ -16,13 +16,20 @@ import { Wordmark } from "@/components/ui/Wordmark";
 import { scrollToId } from "./SmoothScroll";
 
 const sectionIds = site.nav.map((n) => n.id);
+const pageSections = [
+  { path: "/services/", id: "services" },
+  { path: "/work/", id: "work" },
+];
 
 type Inset = { left: number; right: number; top: number; bottom: number; visible: boolean };
 
 export function Nav() {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const [active, setActive] = useState<string>("top");
+  // The home section in view. Other pages highlight the section they belong to, worked out from the
+  // address so the first paint is already right.
+  const [inView, setInView] = useState<string>("top");
+  const active = isHome ? inView : (pageSections.find((p) => pathname.startsWith(p.path))?.id ?? "");
   const [hovered, setHovered] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -70,17 +77,14 @@ export function Nav() {
 
   // Track the section currently in view.
   useEffect(() => {
-    if (!isHome) {
-      setActive("");
-      return;
-    }
+    if (!isHome) return;
     const els = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id);
+          if (e.isIntersecting) setInView(e.target.id);
         });
       },
       { rootMargin: "-45% 0px -50% 0px" },

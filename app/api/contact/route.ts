@@ -1,9 +1,14 @@
 import { NextResponse } from "next/server";
+import { clientKey, createLimiter } from "@/lib/rate-limit";
 import { site } from "@/lib/site";
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const clip = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const oneLine = (v: string) => v.replace(/[\r\n]+/g, " ");
+
+// Per visitor, then for everyone together in case a flood comes from many addresses.
+const perVisitor = createLimiter({ max: 5, windowMs: 15 * 60_000 });
+const overall = createLimiter({ max: 40, windowMs: 60 * 60_000 });
 
 /**
  * Contact form endpoint: validates the enquiry and emails it to the studio inbox through Resend.
@@ -43,6 +48,18 @@ export async function POST(req: Request) {
     console.warn("[contact] RESEND_API_KEY is not set; enquiry not delivered.");
     return NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 });
   }
+
+  // Checked only for complete enquiries, so typos and validation errors don't use up attempts.
+  const visitor = clientKey(req.headers);
+  const wait = Math.max(perVisitor.retryAfter(visitor), overall.retryAfter("all"));
+  if (wait > 0) {
+    return NextResponse.json(
+      { ok: false, error: "too_many" },
+      { status: 429, headers: { "Retry-After": String(wait) } },
+    );
+  }
+  perVisitor.record(visitor);
+  overall.record("all");
 
   const text = [
     `Name: ${name}`,
