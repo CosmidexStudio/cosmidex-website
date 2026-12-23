@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
  * adding analytics, a newsletter, embeds or another email provider means editing this page,
  * and the date below.
  */
-const UPDATED = { iso: "2026-12-22", label: "22 December 2026" };
+const UPDATED = { iso: "2026-12-23", label: "23 December 2026" };
 
 const title = "Privacy";
 const description =
@@ -154,8 +154,8 @@ export default function PrivacyPage() {
           <Block id="browser" heading="What stays in your browser">
             <p>
               We don&apos;t set cookies. The site saves a few small notes in your browser&apos;s own storage: that
-              you&apos;ve already seen the opening animation, that a hint has been shown, and which of the hidden
-              extras you&apos;ve found.
+              you&apos;ve already seen the opening animation, that a hint has been shown, which of the hidden extras
+              you&apos;ve found, and whether you chose light or dark mode.
             </p>
             <p>These stay on your device and are never sent to us. Clearing this site&apos;s data removes them.</p>
           </Block>

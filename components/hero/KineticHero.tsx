@@ -5,26 +5,24 @@ import { motion, useReducedMotion } from "motion/react";
 import { SplitText } from "@/components/ui/SplitText";
 import { StarField } from "./StarField";
 import { useTyping } from "./useTyping";
-import { Ctas, EASE, Eyebrow, LEDE, Registration, ScrollCue, fade, fmt, useCoords, useHeroParallax } from "./parts";
+import { Ctas, EASE, Eyebrow, LEDE, Registration, ScrollCue, fade, useHeroParallax } from "./parts";
 import { IndexPoint } from "@/components/play/IndexPoints";
 import { BuildNote } from "@/components/play/BuildNote";
 
 const WORDS = ["what's next.", "platforms.", "AI systems.", "mobile apps.", "products.", "interfaces."] as const;
 
 // Colour stops in em so the gradient stays put while the word grows and shrinks
-const GRADIENT = "linear-gradient(100deg, #f2f1f8 0, #c9c6ff 2.6em, #8f7bff 5.6em)";
+const GRADIENT = "linear-gradient(100deg, var(--grad-1) 0, var(--grad-2) 2.6em, var(--grad-3) 5.6em)";
 
 /** A giant headline whose last line is typed, held, and erased, cycling through what we build. */
 export function KineticHero({ play }: { play: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
   const parallax = useHeroParallax(ref);
-  const coords = useCoords();
   const reduce = useReducedMotion();
   const typing = useTyping(WORDS, play, reduce);
 
-  // A soft light that trails the pointer, plus the HUD coordinate readout
-  const setCoords = coords.set;
+  // A soft light that trails the pointer
   useEffect(() => {
     const el = glowRef.current;
     if (!el || reduce) return;
@@ -40,7 +38,6 @@ export function KineticHero({ play }: { play: boolean }) {
     const onMove = (e: PointerEvent) => {
       tx = e.clientX / window.innerWidth;
       ty = e.clientY / window.innerHeight;
-      setCoords(tx * 2 - 1, ty * 2 - 1);
       if (!raf) raf = requestAnimationFrame(tick);
     };
     window.addEventListener("pointermove", onMove, { passive: true });
@@ -48,14 +45,14 @@ export function KineticHero({ play }: { play: boolean }) {
       window.removeEventListener("pointermove", onMove);
       cancelAnimationFrame(raf);
     };
-  }, [reduce, setCoords]);
+  }, [reduce]);
 
   return (
     <section
       id="top"
       ref={ref}
       aria-label="Introduction"
-      className="grain relative isolate flex min-h-[100svh] flex-col overflow-clip"
+      className="grain relative isolate flex bg-void min-h-[100svh] flex-col overflow-clip"
     >
       <IndexPoint id="top" />
       <div aria-hidden="true" className="absolute inset-0 -z-10">
@@ -112,20 +109,10 @@ export function KineticHero({ play }: { play: boolean }) {
 
         <motion.div
           {...fade(1.05, play)}
-          className="mt-12 grid grid-cols-2 gap-y-4 border-t border-line pt-5 text-dim md:mt-16 md:grid-cols-4"
+          className="mt-12 flex items-center justify-between gap-3 border-t border-line pt-5 text-dim md:mt-16"
         >
-          <span className="label-mono">N° 001 — Origin</span>
-          <span className="hidden items-center gap-3 md:flex">
-            <span ref={coords.ref} className="label-mono tabular-nums" aria-hidden="true">
-              x {fmt(0)} · y {fmt(0)}
-            </span>
-            <BuildNote n="02">
-              This readout is your pointer&apos;s position, with the centre of the screen as zero. The violet glow
-              behind the headline eases after it.
-            </BuildNote>
-          </span>
-          <span className="label-mono hidden md:block">Software · AI · Products</span>
-          <ScrollCue className="justify-end" />
+          <span className="label-mono whitespace-nowrap max-[359px]:hidden">Software · AI · Products</span>
+          <ScrollCue />
         </motion.div>
       </motion.div>
     </section>

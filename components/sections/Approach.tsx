@@ -56,7 +56,7 @@ export function Approach() {
   const step = steps[active];
 
   return (
-    <section aria-labelledby="approach-title" className="relative">
+    <section id="approach" aria-labelledby="approach-title" className="relative">
       <IndexPoint id="approach" />
       {/* ── Desktop: pinned orbital timeline ── */}
       <div ref={ref} className="relative hidden h-[360vh] lg:block">
@@ -103,7 +103,8 @@ export function Approach() {
                       />
                     </div>
                     <span className={`label-mono mt-3 block transition-colors duration-500 ${i === active ? "text-ink" : "text-dim"}`}>
-                      {s.n} {s.title}
+                      <span className="hidden xl:inline">{s.n} </span>
+                      {s.title}
                     </span>
                   </li>
                 ))}
@@ -112,7 +113,7 @@ export function Approach() {
 
             <div className="col-span-7">
               {/* A product, built in front of you as the steps go by */}
-              <div className="mx-auto w-full max-w-[720px]" aria-hidden="true">
+              <div className="mx-auto w-full max-w-[768px]" aria-hidden="true">
                 <BuildStage progress={p} />
               </div>
             </div>
@@ -155,9 +156,9 @@ function MobileSteps() {
 
   return (
     <div className="relative mt-12">
-      <div className="sticky top-[68px] z-10 -mx-5 bg-void px-5 pb-5 pt-2 shadow-[0_18px_24px_-8px_#090B12] md:-mx-10 md:px-10">
-        <div className="mx-auto max-w-[560px] rounded-2xl border border-line bg-white/[0.015] p-3" aria-hidden="true">
-          <BuildStage progress={progress} />
+      <div className="sticky top-[68px] z-10 -mx-5 bg-void px-5 pb-5 pt-2 shadow-[0_18px_24px_-8px_var(--color-void)] md:-mx-10 md:px-10">
+        <div className="mx-auto max-w-[500px] rounded-2xl border border-line bg-ink/[0.015] p-3" aria-hidden="true">
+          <BuildStage progress={progress} compact />
         </div>
       </div>
       <ol className="relative mt-4 border-l border-line-2 pb-[25vh] pl-8">

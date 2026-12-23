@@ -71,7 +71,7 @@ export function Services() {
     <section id="services" aria-labelledby="services-title" className="relative py-24 md:py-36">
       <IndexPoint id="services" />
       <div className="container-x">
-        <SectionLabel index="02" label="Services" meta="Six disciplines" />
+        <SectionLabel index="02" label="Services" />
 
         <div className="mt-14 grid gap-8 md:mt-20 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-8">
@@ -132,14 +132,14 @@ export function Services() {
                     {/* Phones: open/close. Desktop: arrow that turns toward the preview */}
                     <span
                       className={`ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-500 lg:hidden ${
-                        isOpen ? "rotate-45 border-violet bg-violet text-ink" : "border-line-2 text-mute"
+                        isOpen ? "rotate-45 border-violet bg-violet text-on-violet" : "border-line-2 text-mute"
                       }`}
                     >
                       <Plus className="h-4 w-4" />
                     </span>
                     <span
                       className={`ml-auto hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-all duration-500 lg:flex ${
-                        on ? "rotate-45 border-violet bg-violet text-ink" : "border-line-2 text-dim"
+                        on ? "rotate-45 border-violet bg-violet text-on-violet" : "border-line-2 text-dim"
                       }`}
                     >
                       <ArrowUpRight className="h-4 w-4" />
@@ -199,7 +199,7 @@ export function Services() {
               <div className="relative border-b border-line px-7 py-4 text-dim">
                 <span className="flex items-center justify-between gap-4">
                   <span className="label-mono">Fig. 02.{s.index}</span>
-                  <BuildNote n="03">
+                  <BuildNote n="02">
                     Each discipline stays up for five seconds. Hover a row and you take over; move away and the timer
                     picks up from there. It only runs while the list is on screen.
                   </BuildNote>

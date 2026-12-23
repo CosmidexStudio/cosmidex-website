@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { watchTheme } from "@/lib/theme";
+import { PALETTES, createOrb } from "./orb";
 
 type Star = { x: number; y: number; r: number; a: number; phase: number; speed: number; vx: number; vy: number };
 
 /**
  * A quiet field of stars on a 2D canvas. Stars near the pointer brighten and
  * join into a constellation, with the closest one lit violet like the logo's
- * point. With no pointer (phones, or an idle mouse) the focus drifts on its own.
+ * point. The logo itself, drawn as a turning constellation, holds the empty side.
  * With `chart`, that star is annotated like a reading on a star chart.
  */
 export function StarField({ className = "", chart = false }: { className?: string; chart?: boolean }) {
@@ -51,18 +53,23 @@ export function StarField({ className = "", chart = false }: { className?: strin
     const label = { star: null as Star | null, since: 0 };
     const pad = (n: number, l = 2) => String(Math.floor(Math.abs(n))).padStart(l, "0");
 
-    const focus = { x: w * 0.7, y: h * 0.4, tx: 0, ty: 0, seen: 0, init: false };
+    const drawOrb = createOrb();
+    let ink = PALETTES.dark;
+
+    const focus = { x: w * 0.7, y: h * 0.4, tx: 0, ty: 0, seen: 0, on: 0, init: false };
     const radius = () => (lite ? 140 : 220);
 
     const draw = (t: number) => {
       ctx.clearRect(0, 0, w, h);
 
-      // Pointer, or a slow wander when there is none
-      if (t - focus.seen > 3000) {
-        // On phones the headline fills the lower half, so stay in the empty sky above it
-        focus.tx = w * (lite ? 0.5 + 0.3 * Math.sin(t * 0.00011) : 0.62 + 0.22 * Math.sin(t * 0.00011));
-        focus.ty = h * (lite ? 0.2 + 0.07 * Math.sin(t * 0.00017 + 1) : 0.38 + 0.2 * Math.sin(t * 0.00017 + 1));
-      }
+      // On phones the headline fills the lower half, so the logo sits in the empty sky above it,
+      // or half off the right edge when the screen is short
+      const r = lite ? Math.min(w * 0.19, h * 0.1) : Math.min(w * 0.135, h * 0.235);
+      drawOrb(ctx, lite ? w * (h < 740 ? 0.9 : 0.6) : w * 0.755, lite ? h * 0.205 : h * 0.35, r, reduce ? 4000 : t, ink);
+
+      // Without a pointer nearby, the stars rest
+      const awake = focus.seen > 0 && t - focus.seen < 3000 ? 1 : 0;
+      focus.on += (awake - focus.on) * 0.04;
       if (!focus.init) {
         focus.x = focus.tx;
         focus.y = focus.ty;
@@ -85,7 +92,7 @@ export function StarField({ className = "", chart = false }: { className?: strin
           else if (s.x > w + 4) s.x = -4;
         }
         const d = Math.hypot(s.x - focus.x, s.y - focus.y);
-        const k = reduce ? 0 : Math.max(0, 1 - d / R);
+        const k = reduce ? 0 : Math.max(0, 1 - d / R) * focus.on;
         if (k > 0.08) near.push({ s, k });
         if (d < closestD && s.r > 0.8) {
           closestD = d;
@@ -95,7 +102,7 @@ export function StarField({ className = "", chart = false }: { className?: strin
         const alpha = Math.min(1, s.a * twinkle + k * 0.75);
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r * (1 + k * 0.7), 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(242,241,248,${alpha.toFixed(3)})`;
+        ctx.fillStyle = `rgba(${ink.star},${alpha.toFixed(3)})`;
         ctx.fill();
       }
 
@@ -110,7 +117,7 @@ export function StarField({ className = "", chart = false }: { className?: strin
             const d = Math.hypot(p.s.x - q.s.x, p.s.y - q.s.y);
             if (d > R * 0.6) continue;
             const o = Math.min(p.k, q.k) * (1 - d / (R * 0.6)) * 0.7;
-            ctx.strokeStyle = `rgba(165,180,252,${o.toFixed(3)})`;
+            ctx.strokeStyle = `rgba(${ink.line},${o.toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(p.s.x, p.s.y);
             ctx.lineTo(q.s.x, q.s.y);
@@ -121,7 +128,7 @@ export function StarField({ className = "", chart = false }: { className?: strin
 
       // The closest bright star becomes the violet point
       if (closest && !reduce && closestD < R) {
-        const k = 1 - closestD / R;
+        const k = (1 - closestD / R) * focus.on;
         const glow = ctx.createRadialGradient(closest.x, closest.y, 0, closest.x, closest.y, 18);
         glow.addColorStop(0, `rgba(118,87,246,${(0.55 * k).toFixed(3)})`);
         glow.addColorStop(1, "rgba(118,87,246,0)");
@@ -131,7 +138,7 @@ export function StarField({ className = "", chart = false }: { className?: strin
         ctx.fill();
         ctx.beginPath();
         ctx.arc(closest.x, closest.y, 2.6, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(155,140,255,${(0.4 + 0.6 * k).toFixed(3)})`;
+        ctx.fillStyle = `rgba(${ink.point},${(0.4 + 0.6 * k).toFixed(3)})`;
         ctx.fill();
 
         if (chart) {
@@ -150,7 +157,7 @@ export function StarField({ className = "", chart = false }: { className?: strin
             const ex = closest.x + 34 * dir;
             const ey = closest.y + (up ? -34 : 34);
             const ux = ex + 150 * dir;
-            ctx.strokeStyle = `rgba(165,180,252,${(0.5 * o).toFixed(3)})`;
+            ctx.strokeStyle = `rgba(${ink.line},${(0.5 * o).toFixed(3)})`;
             ctx.lineWidth = 0.75;
             ctx.beginPath();
             ctx.moveTo(sx, sy);
@@ -169,10 +176,10 @@ export function StarField({ className = "", chart = false }: { className?: strin
             ctx.textAlign = dir > 0 ? "left" : "right";
             const tx = ex + 2 * dir;
             ctx.font = `500 10px ${mono}`;
-            ctx.fillStyle = `rgba(242,241,248,${(0.85 * o).toFixed(3)})`;
+            ctx.fillStyle = `rgba(${ink.star},${(0.85 * o).toFixed(3)})`;
             ctx.fillText(`CX-${pad(id, 3)}`, tx, ey - 6);
             ctx.font = `10px ${mono}`;
-            ctx.fillStyle = `rgba(139,141,163,${(0.9 * o).toFixed(3)})`;
+            ctx.fillStyle = `rgba(${ink.label},${(0.9 * o).toFixed(3)})`;
             const raM = (ra % 1) * 60;
             ctx.fillText(
               `RA ${pad(ra)}H ${pad(raM)}M · DEC ${dec >= 0 ? "+" : "−"}${pad(dec)}°`,
@@ -224,11 +231,15 @@ export function StarField({ className = "", chart = false }: { className?: strin
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("resize", onResize);
     document.addEventListener("visibilitychange", sync);
-    if (reduce) draw(0);
-    else sync();
+    if (!reduce) sync();
+    const unwatch = watchTheme((theme) => {
+      ink = PALETTES[theme];
+      if (reduce) draw(0);
+    });
 
     return () => {
       cancelAnimationFrame(raf);
+      unwatch();
       io.disconnect();
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("resize", onResize);

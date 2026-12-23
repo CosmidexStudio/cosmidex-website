@@ -51,10 +51,10 @@ const HANDOFF_WIDE: HandoffLayout = {
   x0: 18,
   col: 99,
   gap: 16,
-  font: 10,
-  track: 1.4,
-  stageFont: 9,
-  stageTrack: 1,
+  font: 11.5,
+  track: 1,
+  stageFont: 10.5,
+  stageTrack: 0.3,
   labels: ["Strategy", "Design", "Engineering", "Infrastructure"],
   r1: 34,
   boxY: 46,
@@ -75,10 +75,10 @@ const HANDOFF_PHONE: HandoffLayout = {
   x0: 12,
   col: 68,
   gap: 9,
-  font: 11,
-  track: 1,
-  stageFont: 10,
-  stageTrack: 0.6,
+  font: 12.5,
+  track: 0.8,
+  stageFont: 11.5,
+  stageTrack: 0.2,
   labels: ["Strategy", "Design", "Build", "Infra"],
   r1: 20,
   boxY: 30,
@@ -102,9 +102,9 @@ export function HandoffFigure({ accent }: FigureProps) {
   );
 }
 
-const MUTE = "#8B8DA3";
+const MUTE = "var(--color-mute)";
 const DIM = "var(--color-dim)";
-const INK = "#F2F1F8";
+const INK = "var(--color-ink)";
 // Row 1 plays first, then row 2
 const STEP = 0.4;
 const ROW2 = 0.3 + STEP * 4 + 0.3;
@@ -195,7 +195,7 @@ function Handoff({ accent, g, className }: FigureProps & { g: HandoffLayout; cla
           <text x={mid(i)} y={g.stageY} textAnchor="middle" fill={INK} {...stage}>
             {label.toUpperCase()}
           </text>
-          <circle cx={mid(i)} cy={g.lineY} r="4" fill="#090B12" stroke={accent} strokeWidth="1.6" />
+          <circle cx={mid(i)} cy={g.lineY} r="4" fill="var(--color-void)" stroke={accent} strokeWidth="1.6" />
           <circle cx={mid(i)} cy={g.lineY} r="1.6" fill={accent} />
           <Brief x={mid(i) - g.cardW / 2} y={g.card2} w={g.cardW} h={g.cardH} kept={4} tone={INK} edge={accent} />
         </motion.g>
@@ -228,7 +228,7 @@ function Brief({
   const step = (h - pad * 2) / 3;
   return (
     <g>
-      <rect x={x} y={y} width={w} height={h} rx="4" fill="#090B12" stroke={edge} strokeOpacity={kept === 4 ? 0.95 : 0.45} />
+      <rect x={x} y={y} width={w} height={h} rx="4" fill="var(--color-void)" stroke={edge} strokeOpacity={kept === 4 ? 0.95 : 0.45} />
       {BARS.map((b, j) =>
         j < kept ? (
           <rect key={j} x={x + pad} y={y + pad + j * step - 1.5} width={(w - pad * 2) * b} height="3" rx="1.5" fill={tone} />
@@ -239,7 +239,7 @@ function Brief({
             x2={x + pad + (w - pad * 2) * b}
             y1={y + pad + j * step}
             y2={y + pad + j * step}
-            stroke="#F2F1F8"
+            stroke="var(--color-ink)"
             strokeOpacity="0.14"
             strokeDasharray="2 3"
           />
@@ -320,8 +320,8 @@ const CURVE_WIDE: CurveLayout = {
   x1: 440,
   y0: 240,
   top: 30,
-  font: 10,
-  track: 1.4,
+  font: 11.5,
+  track: 1,
   typical: "M60 210 C 180 200, 300 150, 440 50",
   lasting: "M60 200 C 180 190, 300 182, 440 176",
   endTypical: 50,
@@ -336,8 +336,8 @@ const CURVE_PHONE: CurveLayout = {
   x1: 300,
   y0: 166,
   top: 18,
-  font: 12,
-  track: 1,
+  font: 13,
+  track: 0.8,
   typical: "M44 146 C 120 141, 210 104, 300 36",
   lasting: "M44 139 C 120 133, 210 128, 300 124",
   endTypical: 36,
@@ -361,14 +361,14 @@ function Curve({ accent, g, className }: FigureProps & { g: CurveLayout; classNa
   return (
     <svg viewBox={`0 0 ${g.w} ${g.h}`} className={className} aria-hidden="true">
       {/* Axes */}
-      <line x1={g.x0} y1={g.top} x2={g.x0} y2={g.y0} stroke="#F2F1F8" strokeOpacity="0.18" />
-      <line x1={g.x0} y1={g.y0} x2={g.x1} y2={g.y0} stroke="#F2F1F8" strokeOpacity="0.18" />
+      <line x1={g.x0} y1={g.top} x2={g.x0} y2={g.y0} stroke="var(--color-ink)" strokeOpacity="0.18" />
+      <line x1={g.x0} y1={g.y0} x2={g.x1} y2={g.y0} stroke="var(--color-ink)" strokeOpacity="0.18" />
       {["Year 1", "Year 2", "Year 3"].map((y, i) => {
         const x = g.x0 + ((g.x1 - g.x0) / 3) * (i + 1);
         return (
           <g key={y}>
-            <line x1={x} y1={g.y0} x2={x} y2={g.y0 + 6} stroke="#F2F1F8" strokeOpacity="0.3" />
-            <line x1={x} y1={g.top} x2={x} y2={g.y0} stroke="#F2F1F8" strokeOpacity="0.05" />
+            <line x1={x} y1={g.y0} x2={x} y2={g.y0 + 6} stroke="var(--color-ink)" strokeOpacity="0.3" />
+            <line x1={x} y1={g.top} x2={x} y2={g.y0} stroke="var(--color-ink)" strokeOpacity="0.05" />
             <text x={x} y={g.y0 + 22} textAnchor={i === 2 ? "end" : "middle"} fill={DIM} {...text}>
               {y.toUpperCase()}
             </text>
@@ -390,7 +390,7 @@ function Curve({ accent, g, className }: FigureProps & { g: CurveLayout; classNa
       <motion.path
         d={g.typical}
         fill="none"
-        stroke="#8B8DA3"
+        stroke="var(--color-mute)"
         strokeOpacity="0.6"
         strokeWidth="1.4"
         strokeDasharray="4 5"
@@ -416,13 +416,13 @@ function Curve({ accent, g, className }: FigureProps & { g: CurveLayout; classNa
           x={g.x1 - 8}
           y={g.labelBelow ? g.endLasting + 24 : g.endLasting - 10}
           textAnchor="end"
-          fill="#F2F1F8"
+          fill="var(--color-ink)"
           {...text}
         >
           BUILT TO LAST
         </text>
-        <circle cx={g.x1} cy={g.endTypical} r="3.5" fill="#8B8DA3" />
-        <text x={g.x1 - 8} y={g.endTypical - 6} textAnchor="end" fill="#8B8DA3" {...text}>
+        <circle cx={g.x1} cy={g.endTypical} r="3.5" fill="var(--color-mute)" />
+        <text x={g.x1 - 8} y={g.endTypical - 6} textAnchor="end" fill="var(--color-mute)" {...text}>
           SHORTCUTS
         </text>
       </motion.g>

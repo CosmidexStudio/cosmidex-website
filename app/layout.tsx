@@ -55,7 +55,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#090B12",
-  colorScheme: "dark",
+  colorScheme: "dark light",
   width: "device-width",
   initialScale: 1,
 };
@@ -94,10 +94,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
-        {/* Decide before first paint whether the intro loader should play. */}
+        {/* Decide before first paint which mode to show and whether the intro loader should play. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var k='cosmidex:intro';if(sessionStorage.getItem(k)==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-done')}sessionStorage.setItem(k,'1')}catch(e){}`,
+            __html: `try{if(localStorage.getItem('cosmidex:theme')==='light'){document.documentElement.dataset.theme='light'}}catch(e){}try{var k='cosmidex:intro';if(sessionStorage.getItem(k)==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-done')}sessionStorage.setItem(k,'1')}catch(e){}`,
           }}
         />
       </head>

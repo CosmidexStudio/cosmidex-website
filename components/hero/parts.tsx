@@ -1,14 +1,12 @@
 "use client";
 
-import { useCallback, useRef, type RefObject } from "react";
+import { type RefObject } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { Button } from "@/components/ui/Button";
 
 /** Shared building blocks for the hero. */
 
 export const EASE = [0.16, 1, 0.3, 1] as const;
-
-export const fmt = (n: number) => `${n >= 0 ? "+" : "−"}${Math.abs(n).toFixed(3)}`;
 
 export const fade = (delay: number, play: boolean) => ({
   initial: { opacity: 0, y: 16 },
@@ -23,15 +21,6 @@ export function useHeroParallax(ref: RefObject<HTMLElement | null>) {
     y: useTransform(scrollYProgress, [0, 1], ["0%", "-18%"]),
     opacity: useTransform(scrollYProgress, [0, 0.7], [1, 0]),
   };
-}
-
-/** Writes pointer coordinates straight into a span, without re-rendering. */
-export function useCoords() {
-  const ref = useRef<HTMLSpanElement>(null);
-  const set = useCallback((x: number, y: number) => {
-    if (ref.current) ref.current.textContent = `x ${fmt(x)} · y ${fmt(-y)}`;
-  }, []);
-  return { ref, set };
 }
 
 export function Eyebrow({ play, className = "" }: { play: boolean; className?: string }) {
@@ -60,7 +49,7 @@ export function ScrollCue({ className = "" }: { className?: string }) {
   return (
     <span className={`label-mono flex items-center gap-3 ${className}`}>
       Scroll
-      <span className="relative h-px w-10 overflow-hidden bg-line-2">
+      <span className="relative h-px w-6 sm:w-10 overflow-hidden bg-line-2">
         <motion.span
           className="absolute inset-y-0 left-0 w-1/2 bg-ink"
           animate={{ x: ["-100%", "200%"] }}

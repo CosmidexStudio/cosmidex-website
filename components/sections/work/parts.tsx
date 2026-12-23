@@ -36,18 +36,16 @@ export function WorkHeading({ className = "" }: { className?: string }) {
 }
 
 /**
- * A project's cover art in its frame: number and industry tags, a gentle zoom on hover
+ * A project's cover art in its frame: a gentle zoom on hover
  * and, on pointer devices, a "View project" disc that follows the cursor.
  * Must sit inside a `group` (the project link) for the hover states.
  */
 export function Cover({
   project,
-  index,
   driftX,
   className = "aspect-[4/3] sm:aspect-[16/10]",
 }: {
   project: Project;
-  index: number;
   /** Sideways drift for the artwork inside the frame */
   driftX?: MotionValue<string>;
   className?: string;
@@ -75,13 +73,6 @@ export function Cover({
           <ProjectVisual id={project.visual} />
         </div>
       </motion.div>
-
-      <div className="pointer-events-none absolute left-5 top-5 flex gap-2 md:left-7 md:top-7">
-        <span className="label-mono rounded-full border border-ink/15 bg-void/75 px-3 py-2 text-ink">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-        <span className="label-mono rounded-full border border-ink/15 bg-void/75 px-3 py-2 text-ink">{project.industry}</span>
-      </div>
 
       <motion.div
         aria-hidden="true"

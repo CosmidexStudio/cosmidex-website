@@ -145,7 +145,7 @@ export function Companion() {
                 y1={l.a.y}
                 x2={l.b.x}
                 y2={l.b.y}
-                stroke="#A5B4FC"
+                stroke="var(--color-peri)"
                 strokeWidth={1}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 0.15 + l.o * 0.45 }}

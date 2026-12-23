@@ -4,11 +4,12 @@ import { Stage } from "./Stage";
 /**
  * Composed cover art for each placeholder project, drawn on a 1600×1000
  * artboard. Purely decorative (aria-hidden); numbers shown are UI mock data.
+ * The covers stay dark in light mode, so the ink colour is fixed here.
  */
 export function ProjectVisual({ id }: { id: VisualId }) {
   return (
     <Stage>
-      <div aria-hidden="true" className="relative h-full w-full select-none overflow-hidden font-sans">
+      <div aria-hidden="true" className="relative h-full w-full select-none overflow-hidden font-sans [--color-ink:#f2f1f8]">
         {id === "halcyon" && <Halcyon />}
         {id === "meridian" && <Meridian />}
         {id === "lumen" && <Lumen />}

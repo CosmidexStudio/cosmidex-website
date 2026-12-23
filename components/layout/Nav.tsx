@@ -13,9 +13,11 @@ import {
 import { ArrowUpRight } from "lucide-react";
 import { site } from "@/lib/site";
 import { Wordmark } from "@/components/ui/Wordmark";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { scrollToId } from "./SmoothScroll";
 
-const sectionIds = site.nav.map((n) => n.id);
+// The process section has no menu item, so nothing is highlighted while it's in view.
+const sectionIds = [...site.nav.map((n) => n.id), "approach"];
 const pageSections = [
   { path: "/services/", id: "services" },
   { path: "/work/", id: "work" },
@@ -205,7 +207,8 @@ export function Nav() {
               })}
             </ul>
 
-            <div className="relative z-10 col-start-3 flex items-center gap-2 justify-self-end">
+            <div className="relative z-10 col-start-3 flex items-center gap-1 justify-self-end md:gap-2">
+              <ThemeToggle />
               <Link
                 href="/#contact"
                 onClick={(e) => handleNav(e, "contact")}

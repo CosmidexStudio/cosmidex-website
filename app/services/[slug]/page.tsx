@@ -232,7 +232,7 @@ export default async function ServicePage({ params }: Params) {
                 <details key={f.q} className="group border-b border-line">
                   <summary className="flex cursor-pointer list-none items-center gap-6 py-6 text-left text-lg tracking-tight text-ink [&::-webkit-details-marker]:hidden md:text-xl">
                     <span className="flex-1">{f.q}</span>
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line-2 text-mute transition-all duration-500 group-open:rotate-45 group-open:border-violet group-open:bg-violet group-open:text-ink">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line-2 text-mute transition-all duration-500 group-open:rotate-45 group-open:border-violet group-open:bg-violet group-open:text-on-violet">
                       <Plus className="h-4 w-4" />
                     </span>
                   </summary>
@@ -266,7 +266,7 @@ export default async function ServicePage({ params }: Params) {
                   <span className="font-display text-[clamp(1.4rem,2.6vw,2.25rem)] leading-[1.05] tracking-[-0.03em] text-mute transition-all duration-500 ease-out-expo group-hover:translate-x-2 group-hover:text-ink">
                     {s.title}
                   </span>
-                  <span className="ml-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line-2 text-dim transition-all duration-500 group-hover:rotate-45 group-hover:border-violet group-hover:bg-violet group-hover:text-ink">
+                  <span className="ml-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line-2 text-dim transition-all duration-500 group-hover:rotate-45 group-hover:border-violet group-hover:bg-violet group-hover:text-on-violet">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </Link>

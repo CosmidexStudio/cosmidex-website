@@ -34,11 +34,11 @@ export function Definition() {
   return (
     <div
       ref={ref}
-      className="relative mx-auto max-w-[520px] rounded-[24px] border border-line bg-white/[0.015] p-6 md:rounded-[28px] md:p-10"
+      className="relative mx-auto max-w-[520px] rounded-[24px] border border-line bg-ink/[0.015] light:bg-navy p-6 md:rounded-[28px] md:p-10"
     >
       <div className="flex items-center justify-between gap-4">
         <span className="label-mono text-dim">Definition</span>
-        <BuildNote n="05">
+        <BuildNote n="04">
           The spare letters of cosmos and index are struck through, then squeezed out, and what is left is the name.
         </BuildNote>
       </div>
@@ -100,9 +100,9 @@ function Spare({ text, step }: { text: string; step: number }) {
       transition={{ duration: 0.55, ease: EASE }}
     >
       <motion.span
-        className="inline-block"
+        className={`inline-block transition-colors duration-500 ${step >= 1 ? "text-dim" : "text-ink"}`}
         initial={false}
-        animate={{ y: step >= 2 ? 10 : 0, color: step >= 1 ? "#5C5F75" : "#F2F1F8" }}
+        animate={{ y: step >= 2 ? 10 : 0 }}
         transition={{ duration: 0.5, ease: EASE }}
       >
         {text}

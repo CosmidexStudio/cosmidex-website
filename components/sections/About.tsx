@@ -31,7 +31,7 @@ export function About() {
     <section id="about" aria-labelledby="about-title" className="relative overflow-clip py-24 md:py-36">
       <IndexPoint id="about" />
       <div className="container-x">
-        <SectionLabel index="05" label="About COSMIDEX" meta="Philosophy · Principles" />
+        <SectionLabel index="05" label="About COSMIDEX" />
 
         <div className="mt-14 grid items-center gap-10 md:mt-20 md:gap-14 lg:grid-cols-12">
           {/* The name, defined */}

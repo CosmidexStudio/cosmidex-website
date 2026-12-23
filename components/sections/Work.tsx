@@ -12,6 +12,9 @@ import { IndexPoint } from "@/components/play/IndexPoints";
 // Lines the first card up with the page's container edge
 const EDGE = "pl-5 md:pl-10 xl:pl-[max(3.5rem,calc((100vw-1440px)/2+3.5rem))]";
 
+/** The project's accent, deepened in light mode so its outlined name still shows */
+const outline = (p: Project) => `color-mix(in srgb, ${p.accent} var(--accent-keep), #2b1d7a)`;
+
 type Geo = { lefts: number[]; step: number };
 
 /**
@@ -96,7 +99,7 @@ export function Work() {
         style={{ "--track": `${dist}px` } as CSSProperties}
         className="relative mt-14 md:mt-20 lg:mt-0 lg:h-[calc(100vh+var(--track))]"
       >
-        <div className="relative overflow-hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:pt-20">
+        <div className="relative overflow-hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:pt-24">
           {/* Light that shifts to the project in focus */}
           {projects.map((x, i) => (
             <div
@@ -105,15 +108,16 @@ export function Work() {
               className="pointer-events-none absolute inset-0 transition-opacity duration-1000"
               style={{
                 opacity: i === active ? 1 : 0,
-                background: `radial-gradient(ellipse 55% 60% at 38% 58%, ${x.accent}38, transparent 70%)`,
+                background: `radial-gradient(ellipse 55% 60% at 38% 58%, color-mix(in srgb, ${x.accent} 22%, transparent), transparent 70%)`,
               }}
             />
           ))}
 
-          {/* Pinned title bar with scroll progress */}
+          {/* Pinned bar: which project this is, and how far along the row */}
           <div className="container-x relative hidden items-center gap-6 lg:flex">
-            <span className="label-mono text-violet-soft">[03]</span>
-            <span className="label-mono text-ink">Selected Work</span>
+            <span className="label-mono tabular-nums text-ink">
+              0{active + 1} <span className="text-dim">/ 0{n}</span>
+            </span>
             <div className="relative h-px flex-1 bg-line">
               <motion.span
                 style={{ scaleX: scrollYProgress }}
@@ -135,7 +139,7 @@ export function Work() {
                     className={`absolute left-0 top-0 font-display text-[clamp(7rem,15vw,15rem)] leading-none tracking-[-0.05em] text-transparent transition-[opacity,transform] duration-700 ease-out-expo ${
                       i === active ? "translate-y-0 opacity-75" : i < active ? "-translate-y-4 opacity-0" : "translate-y-6 opacity-0"
                     }`}
-                    style={{ WebkitTextStroke: `1.5px ${x.accent}` }}
+                    style={{ WebkitTextStroke: `1.5px ${outline(x)}` }}
                   >
                     {x.name}
                   </span>
@@ -255,11 +259,11 @@ function FocusCard({
         <span
           aria-hidden="true"
           className="mb-4 block font-display text-[clamp(3rem,13vw,5rem)] leading-none tracking-[-0.05em] text-transparent lg:hidden"
-          style={{ WebkitTextStroke: `1.5px ${p.accent}` }}
+          style={{ WebkitTextStroke: `1.5px ${outline(p)}` }}
         >
           {p.name}
         </span>
-        <Cover project={p} index={index} driftX={desktop ? driftX : undefined} className="aspect-[4/3] sm:aspect-[16/10]" />
+        <Cover project={p} driftX={desktop ? driftX : undefined} className="aspect-[4/3] sm:aspect-[16/10]" />
 
         {/* Details appear for the project in focus */}
         <div
@@ -267,11 +271,12 @@ function FocusCard({
             focused ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0 max-lg:translate-y-0 max-lg:opacity-60"
           }`}
         >
-          <div className="flex items-center gap-3 max-lg:sr-only">
-            <h3 className="font-display text-3xl tracking-tight text-ink">{p.name}</h3>
+          <div className="flex flex-wrap items-center gap-2 lg:gap-3">
+            <h3 className="font-display text-3xl tracking-tight text-ink max-lg:sr-only">{p.name}</h3>
+            <span className="label-mono rounded-full border border-line-2 px-2.5 py-1.5 text-ink">{p.industry}</span>
             <span className="label-mono rounded-full border border-line px-2.5 py-1.5 text-dim">{p.year}</span>
           </div>
-          <p className="lg:mt-3 max-w-2xl text-[15px] leading-relaxed text-mute lg:line-clamp-2">{p.summary}</p>
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-mute lg:line-clamp-2">{p.summary}</p>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
             <ServiceTags project={p} />
             <ViewLink />

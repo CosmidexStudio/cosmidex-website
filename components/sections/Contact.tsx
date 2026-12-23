@@ -76,7 +76,7 @@ function Field({
         {optional && <span className="ml-2 text-dim">(optional)</span>}
       </label>
       {error && (
-        <p id={`${id}-error`} className="mt-2 text-xs text-red-300" role="alert">
+        <p id={`${id}-error`} className="mt-2 text-xs text-red-300 light:text-red-700" role="alert">
           {error}
         </p>
       )}
@@ -135,14 +135,14 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="grain relative isolate overflow-clip py-24 md:py-36">
+    <section id="contact" aria-labelledby="contact-title" className="grain relative isolate overflow-clip bg-void py-24 md:py-36">
       <IndexPoint id="contact" />
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="absolute -bottom-1/3 left-1/2 h-[900px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(118,87,246,0.28),transparent_62%)]" />
         <div className="coord-grid absolute inset-0 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_80%,black,transparent)]" />
         <svg className="absolute -bottom-[40%] left-1/2 w-[160%] max-w-none -translate-x-1/2 opacity-40" viewBox="0 0 1000 400" fill="none">
-          <ellipse cx="500" cy="400" rx="480" ry="300" stroke="#A5B4FC" strokeOpacity="0.18" />
-          <ellipse cx="500" cy="400" rx="380" ry="230" stroke="#A5B4FC" strokeOpacity="0.12" strokeDasharray="2 6" />
+          <ellipse cx="500" cy="400" rx="480" ry="300" stroke="var(--color-peri)" strokeOpacity="0.18" />
+          <ellipse cx="500" cy="400" rx="380" ry="230" stroke="var(--color-peri)" strokeOpacity="0.12" strokeDasharray="2 6" />
         </svg>
       </div>
 
@@ -201,7 +201,7 @@ export function Contact() {
                     className="flex min-h-[28rem] flex-col items-start justify-center"
                     role="status"
                   >
-                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-violet">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-violet text-on-violet">
                       <Check className="h-6 w-6" />
                     </span>
                     <h3 className="mt-8 text-4xl tracking-tight text-ink">Signal received.</h3>
@@ -249,7 +249,7 @@ export function Contact() {
                               onClick={() => toggle(s.title)}
                               className={`rounded-xl border px-3 py-2.5 text-left text-[13px] leading-tight sm:rounded-full sm:text-center transition-all duration-300 sm:px-4 sm:text-sm ${
                                 on
-                                  ? "border-violet bg-violet text-ink"
+                                  ? "border-violet bg-violet text-on-violet"
                                   : "border-line-2 text-mute hover:border-ink/30 hover:text-ink"
                               }`}
                             >
@@ -277,7 +277,7 @@ export function Contact() {
                           </Link>
                           .
                         </span>
-                        <BuildNote n="06">
+                        <BuildNote n="05">
                           There&apos;s no CAPTCHA. A hidden field that people never see, but spam bots fill in,
                           catches junk instead.
                         </BuildNote>
@@ -298,7 +298,7 @@ export function Contact() {
                       </button>
                     </div>
                     {(status === "error" || status === "offline" || status === "limited") && (
-                      <p role="alert" className="text-sm text-red-300">
+                      <p role="alert" className="text-sm text-red-300 light:text-red-700">
                         {status === "offline"
                           ? "Our form can’t send messages right now. Please email us at "
                           : status === "limited"

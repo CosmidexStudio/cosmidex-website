@@ -17,7 +17,7 @@ const principles = [
     k: "A",
     title: "One team, end to end",
     body: "Strategy, design, engineering and infrastructure under one roof — no handoffs, no lost context.",
-    accent: "#7657F6",
+    accent: "var(--color-violet)",
     glow: "rgba(118,87,246,0.32)",
     fig: "Fig. 03.A — No handoffs",
     Figure: HandoffFigure,
@@ -26,7 +26,7 @@ const principles = [
     k: "B",
     title: "Senior by default",
     body: "Experienced engineers write the code and make the calls. Every decision is accountable.",
-    accent: "#A5B4FC",
+    accent: "var(--color-peri)",
     glow: "rgba(165,180,252,0.22)",
     fig: "Fig. 03.B — Sign-off",
     Figure: SignOffFigure,
@@ -35,7 +35,7 @@ const principles = [
     k: "C",
     title: "Built to last",
     body: "Architecture, tests and documentation designed for the team that runs it in year three.",
-    accent: "#C9C6FF",
+    accent: "var(--color-lilac)",
     glow: "rgba(201,198,255,0.18)",
     fig: "Fig. 03.C — Cost of change",
     Figure: LastingFigure,
@@ -85,7 +85,7 @@ function PrincipleCard({ index, progress }: { index: number; progress: MotionVal
     <div className="sticky mb-6 md:mb-10" style={{ top: `calc(6.5rem + ${index * 1.5}rem)` }}>
       <motion.article
         style={{ scale, transformOrigin: "50% 0%" }}
-        className="relative overflow-hidden rounded-[1.75rem] border border-line-2 bg-navy shadow-[0_-24px_60px_rgba(9,11,18,0.65)] md:rounded-[2rem]"
+        className="relative overflow-hidden rounded-[1.75rem] border border-line-2 bg-navy shadow-[0_-24px_60px_rgba(9,11,18,0.65)] light:shadow-[0_-12px_50px_-20px_var(--color-shade)] md:rounded-[2rem]"
       >
         {/* Atmosphere: tinted glow, fine grid, registration marks */}
         <div
@@ -142,7 +142,7 @@ function PrincipleCard({ index, progress }: { index: number; progress: MotionVal
               <span className="label-mono">{p.fig}</span>
               <span className="flex items-center gap-3">
                 {p.k === "A" && (
-                  <BuildNote n="04">
+                  <BuildNote n="03">
                     Every handoff drops a line from the brief. The dashed lines are what got lost along the way; in
                     the bottom row, one team keeps all four.
                   </BuildNote>

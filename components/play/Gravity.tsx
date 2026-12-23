@@ -93,10 +93,10 @@ function GravityField({ onDone }: { onDone: () => void }) {
       el.removeAttribute("id");
       el.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
       COPY.forEach((p) => el.style.setProperty(p, cs.getPropertyValue(p)));
-      // Plain text gets a dark tag behind it, so a pile stays readable.
+      // Plain text gets a tag behind it, so a pile stays readable.
       if (cs.backgroundColor === "rgba(0, 0, 0, 0)") {
-        el.style.backgroundColor = "rgb(13 16 25 / 0.92)";
-        el.style.boxShadow = "0 0 0 1px rgb(242 241 248 / 0.12)";
+        el.style.backgroundColor = "color-mix(in srgb, var(--color-abyss) 92%, transparent)";
+        el.style.boxShadow = "0 0 0 1px var(--color-line-2)";
         if (cs.borderRadius === "0px") el.style.borderRadius = "4px";
       }
       Object.assign(el.style, {
